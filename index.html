@@ -64,13 +64,83 @@
 #purchaseLedgerTable,#supplierLedgerTable{overflow-x:auto}#purchaseLedgerTable table,#supplierLedgerTable table{min-width:760px}
 #purchaseLedgerTable th,#supplierLedgerTable th{background:#edf4fb;color:#334155} .ledger-debit{color:#1d4ed8;font-weight:700}.ledger-credit{color:#15803d;font-weight:700}
 @media(max-width:700px){#purchaseLedger .formgrid.three,#supplierLedger .formgrid.three{grid-template-columns:1fr}}
+</style><style>
+/* Primebook 2.0 — Tally-inspired accounting workspace */
+:root{--navy:#182638;--blue:#245b86;--bg:#eef1f4;--text:#1c2835;--muted:#687786;--border:#d7dee5;--accent:#b6382e;--softblue:#e5eef5}
+body{background:#edf0f3;color:#1b2835;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.sidebar{background:#182638;width:248px;padding:15px 12px;border-right:4px solid #b6382e}
+.brand{font-size:18px;line-height:1.25;padding:8px 10px 18px;color:#fff;letter-spacing:.25px}
+.brand small{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#aebdcb}
+.nav{gap:3px;overflow:auto;padding-right:2px}
+.nav button{font-size:13px;padding:10px 11px;border-radius:5px;border-left:3px solid transparent;color:#c7d2dd}
+.nav button.active,.nav button:hover{background:#2a4055;color:#fff;border-left-color:#e2a23a}
+.sidefoot{font-size:11px;border-top:1px solid #34485c;padding-top:14px}
+.main{margin-left:248px;width:calc(100% - 248px);padding:0 25px 28px;background:#edf0f3;min-height:100vh}
+.prime-topbar{height:68px;display:flex;align-items:center;gap:20px;margin:0 -25px 22px;padding:0 25px;background:#fff;border-bottom:1px solid #d6dde4;box-shadow:0 2px 5px #17283a0b;position:sticky;top:0;z-index:30}
+.prime-top-left{display:flex;align-items:center;gap:10px;min-width:245px}
+.prime-company-mark{width:36px;height:36px;border-radius:5px;background:#b6382e;color:white;display:grid;place-items:center;font-weight:900}
+.prime-top-left b{display:block;font-size:12px;letter-spacing:.5px;color:#1c2b3a}
+.prime-top-left small{display:block;color:#7b8792;font-size:10px;margin-top:2px}
+.prime-search-wrap{position:relative;display:flex;align-items:center;gap:8px;flex:1;max-width:680px;background:#f4f6f8;border:1px solid #dbe1e6;border-radius:5px;padding:0 11px;color:#788694}
+.prime-search-wrap input{border:0!important;background:transparent!important;width:100%;height:38px;outline:0;box-shadow:none!important}
+.prime-top-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
+.save-state{font-size:10px;color:#267348;white-space:nowrap}
+.prime-icon-btn{background:#edf1f4;color:#34485a;border:1px solid #d9e0e6;border-radius:5px;padding:8px 10px}
+.prime-top-btn{background:#b6382e;color:#fff;border-radius:5px;padding:9px 13px}
+.global-search-results{position:absolute;top:44px;left:0;right:0;background:#fff;border:1px solid #ccd5de;border-radius:6px;box-shadow:0 12px 30px #15283b25;max-height:360px;overflow:auto;z-index:100}
+.global-search-results button{display:flex;flex-direction:column;align-items:flex-start;width:100%;border-radius:0;background:#fff;border-bottom:1px solid #edf0f3;color:#1e2d3b;padding:10px 13px;text-align:left}
+.global-search-results button:hover{background:#eef4f8}
+.global-search-results small{font-size:11px;color:#73808c;font-weight:400;margin-top:2px}
+.page>.top{padding:0 0 14px;border-bottom:1px solid #d5dde4;margin-bottom:17px}
+.page>.top h1{font-size:22px;color:#1c2d3d}
+.page>.top p{font-size:12px;color:#71808d}
+.card,.panel{border:1px solid #d9e0e6;border-radius:6px;box-shadow:0 1px 3px #15283b0a}
+.card{padding:15px;border-top:3px solid #456b89}
+.panel{padding:16px}
+.metric{font-size:23px;color:#1e3448}
+.metriclabel{font-size:11px;text-transform:uppercase;letter-spacing:.45px;font-weight:700;color:#6e7d89}
+button{border-radius:5px}
+button.primary{background:#245b86}
+button.soft{background:#e4edf4;color:#234f70}
+button.gray{background:#e9edf0;color:#455361}
+button.danger{background:#fbe8e6;color:#a52d25}
+.field input,.field select,.field textarea,input,select,textarea{border-radius:4px;border-color:#cbd4dc}
+th{background:#e7edf2;color:#405363}
+td,th{padding:9px 8px}
+table{font-size:12px}
+.pill{border-radius:3px}
+.prime-dashboard-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:17px}
+.prime-dashboard-strip button{display:grid;grid-template-columns:35px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;column-gap:9px;background:#fff;border:1px solid #d7dfe6;border-radius:5px;padding:10px;color:#23384b}
+.prime-dashboard-strip button span{grid-row:1/3;width:32px;height:32px;border-radius:4px;background:#e8eff5;display:grid;place-items:center;color:#245b86;font-size:11px;font-weight:900}
+.prime-dashboard-strip button b{font-size:12px}.prime-dashboard-strip button small{font-size:10px;color:#71808d;font-weight:400}
+body.prime-compact .panel{padding:11px}body.prime-compact th,body.prime-compact td{padding:6px 7px}body.prime-compact .card{padding:11px}
+body.prime-dark{--bg:#111c28;--text:#e5edf4;--muted:#9aabba;--border:#344454;background:#111c28;color:#e5edf4}
+body.prime-dark .main{background:#111c28}body.prime-dark .prime-topbar,body.prime-dark .panel,body.prime-dark .card,body.prime-dark .global-search-results,body.prime-dark .global-search-results button{background:#1b2a39;color:#e5edf4;border-color:#344454}
+body.prime-dark .prime-top-left b,body.prime-dark .page>.top h1,body.prime-dark .metric{color:#e5edf4}
+body.prime-dark .prime-search-wrap,body.prime-dark .prime-search-wrap input{background:#253646!important;color:#e5edf4!important;border-color:#405466!important}
+body.prime-dark th{background:#293b4c;color:#d6e0e8}body.prime-dark td{border-color:#344454}
+@media(max-width:1100px){.prime-top-left{min-width:180px}.prime-top-actions .save-state{display:none}.prime-dashboard-strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.sidebar{width:100%;position:relative;border-right:0;border-bottom:3px solid #b6382e}.main{margin:0;width:100%;padding:0 12px 20px}.prime-topbar{margin:0 -12px 15px;padding:8px 12px;height:auto;flex-wrap:wrap;gap:8px;position:relative}.prime-top-left{min-width:0;flex:1}.prime-search-wrap{order:3;flex-basis:100%;max-width:none}.prime-top-actions{margin-left:0}.prime-dashboard-strip{grid-template-columns:1fr 1fr}.nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.prime-dashboard-strip{grid-template-columns:1fr 1fr}.prime-top-left b{font-size:10px}}
 </style></head><body>
 <div class="app">
 <aside class="sidebar"><div class="brand">MY INVOICE PRIMEBOOK<small>Billing & Business Manager</small></div><div class="nav">
-<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="billing">＋ &nbsp; Create Bill</button><button data-page="purchase">▣ &nbsp; Purchase</button><button data-page="purchase">◷ &nbsp; Purchase History</button><button data-page="purchaseLedger">▤ &nbsp; Purchase Ledger</button><button data-page="supplierLedger">▥ &nbsp; Supplier Ledger</button><button data-page="suppliers">♧ &nbsp; Suppliers</button><button data-page="invoices">▤ &nbsp; Invoices</button><button data-page="customers">♙ &nbsp; Customers</button><button data-page="ledger">▤ &nbsp; Customer Ledger</button><button data-page="accounts">▥ &nbsp; Account Ledgers</button><button data-page="daybook">▦ &nbsp; Day Book</button><button data-page="vouchers">✎ &nbsp; Vouchers</button><button data-page="products">▣ &nbsp; Products / Stock</button><button data-page="reports">◷ &nbsp; Reports</button><button data-page="settings">⚙ &nbsp; Settings</button></div><div class="sidefoot">Local billing workspace<br>Version 1.0</div></aside>
+<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="billing">＋ &nbsp; Create Bill</button><button data-page="purchase">▣ &nbsp; Purchase</button><button data-page="purchase">◷ &nbsp; Purchase History</button><button data-page="purchaseLedger">▤ &nbsp; Purchase Ledger</button><button data-page="supplierLedger">▥ &nbsp; Supplier Ledger</button><button data-page="suppliers">♧ &nbsp; Suppliers</button><button data-page="invoices">▤ &nbsp; Invoices</button><button data-page="customers">♙ &nbsp; Customers</button><button data-page="ledger">▤ &nbsp; Customer Ledger</button><button data-page="accounts">▥ &nbsp; Account Ledgers</button><button data-page="daybook">▦ &nbsp; Day Book</button><button data-page="vouchers">✎ &nbsp; Vouchers</button><button data-page="products">▣ &nbsp; Products / Stock</button><button data-page="reports">◷ &nbsp; Reports</button><button data-page="settings">⚙ &nbsp; Settings</button></div><div class="sidefoot">Local accounting workspace<br>Primebook • Version 2.0</div></aside>
 <main class="main">
-<section class="page" id="dashboard"><div class="top"><div><h1>Dashboard</h1><p>Overview of your billing and business activity.</p></div><div class="actions"><button class="soft" onclick="openQuotation()">＋ Create Quotation</button><button class="primary" onclick="go('billing')">＋ Create Invoice</button></div></div>
+<div class="prime-topbar no-print">
+  <div class="prime-top-left"><span class="prime-company-mark">MP</span><div><b>MY INVOICE PRIMEBOOK</b><small>Accounting & Inventory Workspace</small></div></div>
+  <div class="prime-search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search invoices, customers, suppliers, products, vouchers…  (Ctrl + K)" autocomplete="off" oninput="runGlobalSearch(this.value)" onkeydown="handleGlobalSearchKey(event)"><div id="globalSearchResults" class="global-search-results hidden"></div></div>
+  <div class="prime-top-actions"><span id="saveState" class="save-state">● Local data</span><button class="prime-icon-btn" type="button" title="Toggle compact view" onclick="toggleCompactMode()">↕</button><button class="prime-icon-btn" type="button" title="Toggle theme" onclick="togglePrimeTheme()">◐</button><button class="prime-top-btn" type="button" onclick="backupData()">Backup</button></div>
+</div>
+<section class="page" id="dashboard"><div class="top"><div><h1>Dashboard</h1><p>Business position, accounting activity and quick access to daily work.</p></div><div class="actions"><button class="soft" onclick="openQuotation()">＋ Create Quotation</button><button class="primary" onclick="go('billing')">＋ Create Invoice</button></div></div>
 <div class="cards dashboard-summary"><div class="card"><div class="metriclabel">Total Sales</div><div class="metric" id="dashSales">₹0.00</div></div><div class="card"><div class="metriclabel">Invoices</div><div class="metric" id="dashCount">0</div></div><div class="card"><div class="metriclabel">Amount Collected</div><div class="metric" id="dashPaid">₹0.00</div></div><div class="card"><div class="metriclabel">Outstanding</div><div class="metric" id="dashDue">₹0.00</div></div><div class="card"><div class="metriclabel">Total Purchase</div><div class="metric" id="dashPurchaseTotal">₹0.00</div></div><div class="card" style="cursor:pointer" onclick="go('suppliers')"><div class="metriclabel">Suppliers</div><div class="metric" id="dashSupplierCount">0</div><small>Manage suppliers</small></div></div>
+<div class="prime-dashboard-strip">
+  <button onclick="go('vouchers')"><span>F5</span><b>Payment</b><small>Record outgoing payment</small></button>
+  <button onclick="go('vouchers');document.getElementById('voucherType').value='Receipt'"><span>F6</span><b>Receipt</b><small>Record money received</small></button>
+  <button onclick="go('purchase')"><span>F9</span><b>Purchase</b><small>Enter supplier bill</small></button>
+  <button onclick="go('daybook')"><span>DB</span><b>Day Book</b><small>View daily transactions</small></button>
+  <button onclick="go('reports')"><span>RP</span><b>Reports</b><small>Review business totals</small></button>
+</div>
 <div class="contentgrid"><div class="panel"><h3>Recent invoices</h3><div id="recentTable"></div></div><div class="panel"><h3>Quick actions</h3><div class="actions"><button class="primary" onclick="go('billing')">Create Bill</button><button class="soft" onclick="go('customers')">Add Customer</button><button class="soft" onclick="go('suppliers')">＋ Add Supplier</button><button class="soft" onclick="go('products')">Add Product</button><button class="soft" onclick="openQuotation()">Create Quotation</button><button class="soft" onclick="go('vouchers')">Create Voucher</button><button class="soft" onclick="go('purchase')">Purchase History</button></div><p class="muted small" style="margin-top:18px">Tip: Add your products and customers in their respective pages to select them quickly while billing.</p></div></div><div class="panel section"><div class="toolbar"><h3 style="margin:0;flex:1">Purchase History</h3><button class="soft" onclick="go('purchase')">View All Purchases</button></div><div id="dashPurchaseHistory"></div></div></section>
 <section class="page hidden" id="billing"><div class="top"><div><h1>Create Bill</h1><p>Create sales invoices, proforma invoices or quotations.</p></div><div class="actions"><button class="gray" onclick="resetBill()">Clear</button><button class="soft" onclick="previewBill()">Preview / Print</button><button class="primary" onclick="saveBill()">Save Bill</button></div></div>
 <div class="panel section"><div class="formgrid three"><div class="field"><label>Document Type</label><select id="docType"><option>Tax Invoice</option><option>Quotation</option><option>Proforma Invoice</option><option>Delivery Challan</option><option>Cash Bill</option></select></div><div class="field"><label>Invoice Number</label><input id="billNo"></div><div class="field"><label>Invoice Date</label><input id="billDate" type="date"></div><div class="field"><label>Customer</label><select id="billCustomer" onchange="fillCustomer()"><option value="">Walk-in / Select customer</option></select></div><div class="field"><label>Customer Name (editable)</label><input id="customerName" placeholder="Customer / company name"></div><div class="field"><label>Phone</label><input id="customerPhone" placeholder="Phone number"></div><div class="field"><label>GSTIN</label><input id="customerGst" placeholder="GSTIN (optional)"></div><div class="field"><label>Address</label><input id="customerAddress" placeholder="Billing address"></div><div class="field"><label>Place of Supply / State</label><input id="customerState" placeholder="State"></div><div class="field"><label>Payment Mode</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option><option>Credit</option><option>Other</option></select></div><div class="field"><label>Payment Received (₹)</label><input id="paidAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()"></div><div class="field"><label>Discount (₹)</label><input id="billDiscount" type="number" min="0" step="0.01" value="0" oninput="calculate()"></div><div class="field"><label>Tax Type</label><select id="taxMode" onchange="calculate()"><option value="intra">CGST + SGST</option><option value="inter">IGST</option><option value="none">No GST</option></select></div></div></div>
@@ -209,6 +279,46 @@ function exportVouchersCSV(){downloadCSV([['Date','Voucher No','Type','Account',
 
 document.addEventListener('keydown',e=>{let types={'F4':'Contra','F5':'Payment','F6':'Receipt','F7':'Journal','F8':'Sales','F9':'Purchase','F10':'Memo'};let page=document.getElementById('vouchers');if(!page||page.classList.contains('hidden'))return;if(types[e.key]){e.preventDefault();document.getElementById('voucherType').value=types[e.key];return}if(e.altKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveVoucher()}});
 load();document.getElementById('voucherDate').value=new Date().toISOString().slice(0,10);document.getElementById('purchaseDate').value=new Date().toISOString().slice(0,10);document.getElementById('plDate').value=new Date().toISOString().slice(0,10);document.getElementById('slDate').value=new Date().toISOString().slice(0,10);addPurchaseRow();document.getElementById('ledgerDate').value=new Date().toISOString().slice(0,10);document.getElementById('billDate').value=new Date().toISOString().slice(0,10);document.getElementById('billNo').value=nextInvoiceNo();document.getElementById('billTerms').value=data.settings.terms;refreshAll();addRow();for(let i=0;i<3;i++)addVoucherLine();
+
+function runGlobalSearch(query){
+  const box=document.getElementById('globalSearchResults');if(!box)return;
+  const q=String(query||'').trim().toLowerCase();if(!q){box.classList.add('hidden');box.innerHTML='';return}
+  const items=[];
+  (data.invoices||[]).forEach(x=>items.push({type:'Invoice',title:x.no||'Invoice',sub:(x.customerName||'')+' • '+(x.date||''),page:'invoices',id:x.id}));
+  (data.customers||[]).forEach(x=>items.push({type:'Customer',title:x.name||'Customer',sub:x.phone||'',page:'customers',id:x.id}));
+  (data.suppliers||[]).forEach(x=>items.push({type:'Supplier',title:x.name||'Supplier',sub:x.phone||'',page:'suppliers',id:x.id}));
+  (data.products||[]).forEach(x=>items.push({type:'Product',title:x.name||'Product',sub:'HSN '+(x.hsn||'')+' • '+money(x.rate||0),page:'products',id:x.id}));
+  (data.vouchers||[]).forEach(x=>items.push({type:'Voucher',title:x.no||'Voucher',sub:(x.type||'')+' • '+(x.date||''),page:'vouchers',id:x.id}));
+  const found=items.filter(x=>(x.title+' '+x.sub+' '+x.type).toLowerCase().includes(q)).slice(0,12);
+  box.innerHTML=found.length?found.map((x,i)=>`<button type="button" data-search-index="${i}" onclick="openGlobalResult('${x.page}','${String(x.id).replace(/'/g,"\\'")}')"><b>${esc(x.title)}</b><small>${esc(x.type)} · ${esc(x.sub)}</small></button>`).join(''):'<div class="empty">No matching records found.</div>';
+  box.classList.remove('hidden');window._primeSearchResults=found;
+}
+function openGlobalResult(page,id){
+  const item=(window._primeSearchResults||[]).find(x=>x.page===page&&x.id===id);go(page);
+  if(item&&page==='invoices')document.getElementById('invoiceSearch').value=item.title,renderInvoices();
+  if(item&&page==='customers')renderCustomers();
+  if(item&&page==='suppliers')renderSuppliers();
+  if(item&&page==='products')renderProducts();
+  if(item&&page==='vouchers')renderVouchers();
+  document.getElementById('globalSearchResults')?.classList.add('hidden');
+  document.getElementById('globalSearch').value='';
+}
+function handleGlobalSearchKey(e){
+  if(e.key==='Escape'){document.getElementById('globalSearchResults')?.classList.add('hidden');e.target.value=''}
+  if(e.key==='Enter'){const first=(window._primeSearchResults||[])[0];if(first)openGlobalResult(first.page,first.id)}
+}
+function toggleCompactMode(){document.body.classList.toggle('prime-compact');localStorage.setItem('prime_compact',document.body.classList.contains('prime-compact')?'1':'0');toast('Display density updated')}
+function togglePrimeTheme(){document.body.classList.toggle('prime-dark');localStorage.setItem('prime_dark',document.body.classList.contains('prime-dark')?'1':'0');toast('Theme updated')}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('globalSearch')?.focus()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'){e.preventDefault();backupData()}
+  if(e.key==='F2'&&!e.ctrlKey&&!e.altKey){e.preventDefault();go('billing')}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.prime-search-wrap'))document.getElementById('globalSearchResults')?.classList.add('hidden')});
+const _primePersist=persist;
+persist=function(){_primePersist();const s=document.getElementById('saveState');if(s){s.textContent='● Saved locally';s.style.color='#267348'}};
+window.addEventListener('load',()=>{if(localStorage.getItem('prime_compact')==='1')document.body.classList.add('prime-compact');if(localStorage.getItem('prime_dark')==='1')document.body.classList.add('prime-dark')});
+
 </script></body></html>
 
 <style>
