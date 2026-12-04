@@ -267,7 +267,7 @@ function saveVoucher(){let c=calculateVoucherLines(),type=document.getElementByI
 function renderVouchers(){let arr=data.vouchers||[],el=document.getElementById('voucherTable');if(!el)return;let totalDr=arr.reduce((sum,v)=>sum+(+(v.debit??(v.lines||[]).reduce((a,x)=>a+(+x.debit||0),0))||0),0),totalCr=arr.reduce((sum,v)=>sum+(+(v.credit??(v.lines||[]).reduce((a,x)=>a+(+x.credit||0),0))||0),0);el.innerHTML=arr.length?`<div class="cards" style="margin:10px 0"><div class="card"><div class="metriclabel">Voucher Count</div><div class="metric">${arr.length}</div></div><div class="card"><div class="metriclabel">Total Debit</div><div class="metric">${money(totalDr)}</div></div><div class="card"><div class="metriclabel">Total Credit</div><div class="metric">${money(totalCr)}</div></div></div><table><thead><tr><th>Date</th><th>Voucher No.</th><th>Type</th><th>Particulars</th><th>Total Debit</th><th>Total Credit</th><th>Narration</th><th>Actions</th></tr></thead><tbody>${arr.map(v=>{let lines=v.lines||[],deb=v.debit??lines.reduce((a,x)=>a+(+x.debit||0),0),cred=v.credit??lines.reduce((a,x)=>a+(+x.credit||0),0),accounts=lines.length?lines.map(x=>`${esc(x.account||x.particulars||'—')} <small>(${esc(x.type||'')})</small>`).join('<br>'):esc(v.account||'—');return `<tr><td>${esc(v.date||'—')}</td><td><b>${esc(v.no||'—')}</b></td><td>${esc(v.type||'—')}</td><td>${accounts}</td><td class="right">${money(deb)}</td><td class="right">${money(cred)}</td><td>${esc(v.notes||'—')}</td><td><button class="soft" onclick="editVoucher('${v.id}')">Edit</button> <button class="danger" onclick="deleteVoucher('${v.id}')">Delete</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">No vouchers recorded yet. Use the entry form above to create your first voucher.</div>'}
 function editVoucher(id){let v=(data.vouchers||[]).find(x=>x.id===id);if(!v)return;editingVoucherId=id;document.getElementById('voucherType').value=v.type||'Receipt';document.getElementById('voucherNo').value=v.no||'';document.getElementById('voucherDate').value=v.date||new Date().toISOString().slice(0,10);document.getElementById('voucherNotes').value=v.notes||'';document.getElementById('voucherLines').innerHTML='';(v.lines&&v.lines.length?v.lines:[{account:v.account||'',debit:v.debit||0,credit:v.credit||0}]).forEach(line=>addVoucherLine(line));document.querySelector('#vouchers .voucher-screen')?.scrollIntoView({behavior:'smooth',block:'start'});toast('Voucher loaded for editing');}
 function deleteVoucher(id){if(!confirm('Delete this voucher?'))return;data.vouchers=(data.vouchers||[]).filter(v=>v.id!==id);persist();renderVouchers()}
-function renderDaybook(){let el=document.getElementById('daybookTable');if(!el)return;let day=document.getElementById('daybookDate').value;let rows=[...(data.invoices||[]).map(i=>({date:i.date,ref:i.no,type:i.type,account:i.customerName,amount:i.total,details:'Invoice',kind:'Invoice'})),...(data.vouchers||[]).map(v=>({date:v.date,ref:v.no,type:v.type,account:v.account,amount:v.amount,details:v.notes,kind:'Voucher'})),...(data.purchases||[]).map(p=>({date:p.date,ref:p.no,type:'Purchase',account:p.supplier,amount:p.total,details:p.notes,kind:'Purchase'}))].filter(r=>!day||r.date===day).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let sum=rows.reduce((s,r)=>s+(+r.amount||0),0);el.innerHTML=rows.length?`<div style="padding:10px 0"><b>Entries:</b> ${rows.length} &nbsp; <b>Total value:</b> ${money(sum)}</div><table><thead><tr><th>Date</th><th>Ref</th><th>Entry</th><th>Type</th><th>Account</th><th>Particulars</th><th class="right">Amount</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.ref)}</td><td>${esc(r.kind)}</td><td>${esc(r.type)}</td><td>${esc(r.account||'')}</td><td>${esc(r.details||'')}</td><td class="right">${money(r.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No entries for this date / period.</div>'}
+function renderDaybook(){let el=document.getElementById('daybookTable');if(!el)return;let day=document.getElementById('daybookDate').value;let rows=[...(data.invoices||[]).map(i=>({date:i.date,ref:i.no,type:i.type,account:i.customerName,amount:i.total,details:'Invoice',kind:'Invoice'})),...(data.vouchers||[]).flatMap(v=>(v.lines||[]).map(x=>({date:v.date,ref:v.no,type:v.type,account:x.account||x.particulars,amount:+x.debit||+x.credit||0,details:`${x.debit?'Dr '+money(x.debit):''}${x.credit?'Cr '+money(x.credit):''} ${v.notes||''}`,kind:'Voucher'}))),...(data.purchases||[]).map(p=>({date:p.date,ref:p.no,type:'Purchase',account:p.supplier,amount:p.total,details:p.notes,kind:'Purchase'}))].filter(r=>!day||r.date===day).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let sum=rows.reduce((s,r)=>s+(+r.amount||0),0);el.innerHTML=rows.length?`<div style="padding:10px 0"><b>Entries:</b> ${rows.length} &nbsp; <b>Total value:</b> ${money(sum)}</div><table><thead><tr><th>Date</th><th>Ref</th><th>Entry</th><th>Type</th><th>Account</th><th>Particulars</th><th class="right">Amount</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.ref)}</td><td>${esc(r.kind)}</td><td>${esc(r.type)}</td><td>${esc(r.account||'')}</td><td>${esc(r.details||'')}</td><td class="right">${money(r.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No entries for this date / period.</div>'}
 function clearDaybookDate(){document.getElementById('daybookDate').value='';renderDaybook()}
 function accountDateMatches(date){let mode=document.getElementById('accountDateMode')?.value||'all';if(mode==='all')return true;if(!date)return false;if(mode==='date')return date===(document.getElementById('accountFilterDate').value||'');if(mode==='month')return date.startsWith(document.getElementById('accountFilterMonth').value||'');if(mode==='year')return date.startsWith(String(document.getElementById('accountFilterYear').value||''));if(mode==='range'){let from=document.getElementById('accountFilterFrom').value,to=document.getElementById('accountFilterTo').value;return (!from||date>=from)&&(!to||date<=to)}return true}
 function updateAccountDateControls(){let mode=document.getElementById('accountDateMode')?.value||'all';[['accountFilterDate','date'],['accountFilterMonth','month'],['accountFilterYear','year'],['accountFilterFrom','range'],['accountFilterTo','range']].forEach(([id,m])=>document.getElementById(id)?.classList.toggle('hidden',mode!==m));let label=document.getElementById('accountDateFilterLabel');if(label){let text=mode==='all'?'Showing all dates':mode==='date'?(document.getElementById('accountFilterDate').value||'Choose a date'):mode==='month'?(document.getElementById('accountFilterMonth').value||'Choose a month'):mode==='year'?(document.getElementById('accountFilterYear').value||'Choose a year'):(`${document.getElementById('accountFilterFrom').value||'Start'} to ${document.getElementById('accountFilterTo').value||'End'}`);label.textContent='Period: '+text}}
@@ -278,6 +278,90 @@ function downloadCSV(rows,name){let csv=rows.map(r=>r.map(v=>'"'+String(v??'').r
 function exportVouchersCSV(){downloadCSV([['Date','Voucher No','Type','Account','Amount','Notes'],...(data.vouchers||[]).map(v=>[v.date,v.no,v.type,v.account,v.amount,v.notes])],'Voucher_Register.csv')}
 
 document.addEventListener('keydown',e=>{let types={'F4':'Contra','F5':'Payment','F6':'Receipt','F7':'Journal','F8':'Sales','F9':'Purchase','F10':'Memo'};let page=document.getElementById('vouchers');if(!page||page.classList.contains('hidden'))return;if(types[e.key]){e.preventDefault();document.getElementById('voucherType').value=types[e.key];return}if(e.altKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveVoucher()}});
+
+/* Voucher-to-ledger posting: vouchers remain the single source of truth and
+   are reflected in the relevant customer, supplier and general ledgers. */
+function normLedgerName(v){return String(v||'').trim().toLocaleLowerCase()}
+function voucherLedgerRows(name,role){
+  const key=normLedgerName(name),rows=[];
+  (data.vouchers||[]).forEach(v=>{
+    (v.lines||[]).forEach((line,index)=>{
+      const account=line.account||line.particulars||'';
+      if(!key||normLedgerName(account)!==key)return;
+      const debit=+line.debit||0,credit=+line.credit||0;
+      // Supplier ledger uses debit for purchases/payables and credit for payments.
+      // In double-entry vouchers, a supplier payable increases on CR and decreases on DR.
+      rows.push({
+        id:`voucher_${v.id}_${index}`,date:v.date,ref:v.no,
+        particulars:`${v.type||'Voucher'}${v.notes?' — '+v.notes:''}`,
+        debit:role==='supplier'?credit:debit,
+        credit:role==='supplier'?debit:credit,
+        auto:true,voucher:true,voucherType:v.type
+      });
+    });
+  });
+  return rows;
+}
+function ledgerRowsForCustomer(cid){
+  const customer=(data.customers||[]).find(c=>c.id===cid);if(!customer)return [];
+  let rows=[];
+  (data.invoices||[]).filter(i=>i.customerId===cid||(!i.customerId&&normLedgerName(i.customerName)===normLedgerName(customer.name))).forEach(i=>{
+    rows.push({date:i.date,ref:i.no,particulars:`${i.type} ${i.no}`,debit:+i.total||0,credit:0,auto:true});
+    if(+i.paid>0)rows.push({date:i.date,ref:i.no,particulars:`Payment received – ${i.no}`,debit:0,credit:+i.paid,auto:true});
+  });
+  (data.ledgerEntries||[]).filter(e=>e.customerId===cid).forEach(e=>rows.push({...e,auto:false}));
+  rows.push(...voucherLedgerRows(customer.name,'customer'));
+  return rows.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.ref||'').localeCompare(b.ref||''));
+}
+function supplierLedgerRows(name){
+  let rows=[];
+  (data.purchases||[]).filter(p=>normLedgerName(p.supplier)===normLedgerName(name)).forEach(p=>{
+    rows.push({id:'purchase_'+p.id,date:p.date,ref:p.no||p.ref,particulars:'Purchase '+(p.no||''),debit:+p.total||0,credit:0,auto:true});
+    if(+p.paid>0)rows.push({id:'paid_'+p.id,date:p.date,ref:p.no||p.ref,particulars:'Payment for '+(p.no||'purchase'),debit:0,credit:+p.paid,auto:true});
+  });
+  (data.supplierLedgerEntries||[]).filter(e=>normLedgerName(e.supplier)===normLedgerName(name)).forEach(e=>rows.push({...e,auto:false}));
+  rows.push(...voucherLedgerRows(name,'supplier'));
+  const master=(data.suppliers||[]).find(x=>normLedgerName(x.name)===normLedgerName(name));
+  if(master&&+master.opening)rows.push({id:'opening_'+master.id,date:'0000-01-01',ref:'OPENING',particulars:'Opening balance',debit:+master.opening,credit:0,auto:true});
+  return rows.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.ref||'').localeCompare(b.ref||''));
+}
+function renderAccounts(){
+  const el=document.getElementById('accountLedgerTable'),arEl=document.getElementById('accountReceivableTable'),apEl=document.getElementById('accountPayableTable');if(!el)return;
+  const invoices=(data.invoices||[]).filter(i=>accountDateMatches(i.date));
+  const purchases=(data.purchases||[]).filter(p=>accountDateMatches(p.date));
+  const vouchers=(data.vouchers||[]).filter(v=>accountDateMatches(v.date));
+  const voucherLines=vouchers.flatMap(v=>(v.lines||[]).map((x,index)=>({date:v.date,ref:v.no,type:v.type,account:x.account||x.particulars||'',debit:+x.debit||0,credit:+x.credit||0,notes:v.notes||'',id:`${v.id}_${index}`})));
+  const customerVoucherNet={};voucherLines.forEach(x=>{if((data.customers||[]).some(c=>normLedgerName(c.name)===normLedgerName(x.account)))customerVoucherNet[x.account]=(customerVoucherNet[x.account]||0)+x.debit-x.credit});
+  const supplierVoucherNet={};voucherLines.forEach(x=>{if((data.suppliers||[]).some(c=>normLedgerName(c.name)===normLedgerName(x.account)))supplierVoucherNet[x.account]=(supplierVoucherNet[x.account]||0)+x.credit-x.debit});
+  const receivable=invoices.reduce((s,i)=>s+(+i.due||0),0)+Object.values(customerVoucherNet).reduce((a,b)=>a+b,0);
+  const payable=purchases.reduce((s,p)=>s+(+p.due||0),0)+Object.values(supplierVoucherNet).reduce((a,b)=>a+b,0);
+  const out=invoices.reduce((s,i)=>s+(+i.cg||0)+(+i.sg||0)+(+i.ig||0),0);
+  const input=purchases.reduce((s,p)=>s+(+p.tax||0),0);
+  document.getElementById('accountReceivable').textContent=money(receivable);
+  document.getElementById('accountPayable').textContent=money(payable);
+  document.getElementById('taxOutput').textContent=money(out);
+  document.getElementById('taxInput').textContent=money(input);
+  const customerRows=(data.customers||[]).map(c=>{
+    const base=invoices.filter(i=>normLedgerName(i.customerName)===normLedgerName(c.name)).reduce((s,i)=>s+(+i.due||0),0);
+    const v=customerVoucherNet[c.name]||0;return {name:c.name,balance:base+v};
+  }).filter(x=>Math.abs(x.balance)>.0001);
+  const supplierRows=(data.suppliers||[]).map(s=>{
+    const base=purchases.filter(p=>normLedgerName(p.supplier)===normLedgerName(s.name)).reduce((a,p)=>a+(+p.due||0),0);
+    const v=supplierVoucherNet[s.name]||0;return {name:s.name,balance:base+v};
+  }).filter(x=>Math.abs(x.balance)>.0001);
+  const summaryTable=(arr,label)=>arr.length?`<table><thead><tr><th>${label}</th><th class="right">Voucher / Outstanding Balance (₹)</th></tr></thead><tbody>${arr.map(x=>`<tr><td>${esc(x.name)}</td><td class="right"><b>${money(x.balance)}</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No outstanding balances for this period.</div>';
+  if(arEl)arEl.innerHTML=summaryTable(customerRows,'Customer');
+  if(apEl)apEl.innerHTML=summaryTable(supplierRows,'Supplier');
+  const rows=voucherLines.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  el.innerHTML=rows.length?`<div style="overflow:auto"><table><thead><tr><th>Date</th><th>Voucher No.</th><th>Voucher Type</th><th>Ledger Account</th><th class="right">Debit (₹)</th><th class="right">Credit (₹)</th><th>Narration</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.date||'')}</td><td><b>${esc(r.ref||'')}</b></td><td>${esc(r.type||'')}</td><td>${esc(r.account)}</td><td class="right">${r.debit?money(r.debit):'—'}</td><td class="right">${r.credit?money(r.credit):'—'}</td><td>${esc(r.notes||'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Voucher ledger entries will appear here automatically when vouchers are saved.</div>';
+  updateAccountDateControls();
+}
+function exportAccountsCSV(){
+  const rows=[['Date','Voucher No','Voucher Type','Ledger Account','Debit','Credit','Narration']];
+  (data.vouchers||[]).filter(v=>accountDateMatches(v.date)).forEach(v=>(v.lines||[]).forEach(x=>rows.push([v.date,v.no,v.type,x.account||x.particulars,x.debit||0,x.credit||0,v.notes||''])));
+  downloadCSV(rows,'Account_Ledgers.csv');
+}
+
 load();document.getElementById('voucherDate').value=new Date().toISOString().slice(0,10);document.getElementById('purchaseDate').value=new Date().toISOString().slice(0,10);document.getElementById('plDate').value=new Date().toISOString().slice(0,10);document.getElementById('slDate').value=new Date().toISOString().slice(0,10);addPurchaseRow();document.getElementById('ledgerDate').value=new Date().toISOString().slice(0,10);document.getElementById('billDate').value=new Date().toISOString().slice(0,10);document.getElementById('billNo').value=nextInvoiceNo();document.getElementById('billTerms').value=data.settings.terms;refreshAll();addRow();for(let i=0;i<3;i++)addVoucherLine();
 
 function runGlobalSearch(query){
