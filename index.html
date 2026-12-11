@@ -234,6 +234,79 @@ body.prime-dark .avail{background:#1f2f3f;border-color:#344454}body.prime-dark .
 body.prime-dark .colmgr-body{background:#1b2a39;color:#e5edf4;border-color:#344454}
 body.prime-dark .doc-side .totals .grand{background:#253646;color:#e5edf4}
 
+
+/* MODEL 1 — compact classic Tally-style document workspace */
+.model1-document-page .top{margin-bottom:10px;padding-bottom:9px}
+.model1-document-page .top h1{font-size:20px}
+.model1-document-page .top p{margin-top:2px}
+.model1-document-page .top .actions{gap:6px}
+.model1-document-page .top button{padding:7px 10px}
+.model1-document-page .doc-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:stretch}
+.model1-document-page .doc-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.model1-document-page .doc-card{padding:10px 12px!important;border-radius:7px;box-shadow:none}
+.model1-document-page .doc-card-h{gap:8px;margin-bottom:8px;padding-bottom:7px}
+.model1-document-page .doc-card-h h3,.model1-document-page .doc-side h3{font-size:13px!important}
+.model1-document-page .doc-card-h small{font-size:10.5px}
+.model1-document-page .doc-ico{width:22px;height:22px;min-width:22px;font-size:11px}
+.model1-document-page .doc-card .field{gap:3px}
+.model1-document-page .doc-card .field label{font-size:10.5px}
+.model1-document-page .doc-card input,.model1-document-page .doc-card select,
+.model1-document-page .doc-card textarea{min-height:30px;padding:5px 7px;font-size:12px;border-radius:5px}
+.model1-document-page .doc-card .formgrid{gap:7px 9px}
+.model1-document-page .doc-main>.doc-card:nth-child(1),
+.model1-document-page .doc-main>.doc-card:nth-child(2){grid-column:span 1}
+.model1-document-page .doc-main>.items-card{grid-column:1/-1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.model1-document-page .doc-main>.doc-card:last-child{grid-column:1/-1}
+.model1-document-page .items-toolbar{gap:6px;margin-bottom:7px}
+.model1-document-page .items-toolbar select{min-width:170px;padding:6px 8px}
+.model1-document-page .items-toolbar button{padding:6px 9px;font-size:11px}
+.model1-document-page .items-toolbar .addn input{height:30px;padding:4px;width:48px!important}
+.model1-document-page .items-toolbar .addn button{height:30px}
+.model1-document-page .avail{margin-bottom:7px}
+.model1-document-page .avail>summary{padding:6px 9px;font-size:11px}
+.model1-document-page .avail-body{padding:0 9px 8px}
+.model1-document-page .avail-body .gl-chips{max-height:76px;overflow:auto}
+.model1-document-page .items-scroll{max-height:260px;overflow:auto;overscroll-behavior:contain}
+.model1-document-page .items-table{font-size:11px}
+.model1-document-page .items-table th{padding:6px 6px;font-size:10px;white-space:nowrap}
+.model1-document-page .items-table td{padding:4px 5px}
+.model1-document-page .items-table td input,.model1-document-page .items-table td select{padding:4px 5px;min-height:27px;font-size:11px}
+.model1-document-page .items-foot{font-size:10px;margin-top:5px}
+.model1-document-page .doc-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:static;align-items:start}
+.model1-document-page .doc-side .doc-card{padding:10px 12px!important}
+.model1-document-page .doc-side h3{margin-bottom:6px!important}
+.model1-document-page .doc-side .totals div{padding:4px 0;font-size:11px}
+.model1-document-page .doc-side .totals .grand{font-size:15px;padding:6px 7px}
+.model1-document-page .doc-side .pay-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+.model1-document-page .doc-side .field{margin:0}
+.model1-document-page .doc-side .field label{font-size:10px}
+.model1-document-page .doc-side .field input,.model1-document-page .doc-side .field select{min-height:29px;padding:4px 6px;font-size:11px}
+.model1-document-page .doc-side .side-actions{display:flex;gap:6px;margin-top:7px}
+.model1-document-page .doc-side .side-actions button{width:auto;flex:1;padding:7px 9px;font-size:11px}
+#purchase.model1-document-page .doc-main{grid-template-columns:minmax(0,1fr)}
+#purchase.model1-document-page .doc-main>.doc-card{grid-column:1}
+#purchase.model1-document-page .doc-main>.items-card .items-scroll{max-height:310px}
+#purchase.model1-document-page>.panel{margin-top:9px!important}
+#billing.model1-document-page .doc-main>.doc-card:last-child .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#billing.model1-document-page .doc-main>.doc-card:last-child textarea{min-height:48px}
+@media(min-width:1500px){
+ .model1-document-page .items-scroll{max-height:330px}
+ #purchase.model1-document-page .doc-main>.items-card .items-scroll{max-height:380px}
+}
+@media(max-width:1050px){
+ .model1-document-page .doc-main{grid-template-columns:1fr}
+ .model1-document-page .doc-main>.doc-card:nth-child(1),
+ .model1-document-page .doc-main>.doc-card:nth-child(2),
+ .model1-document-page .doc-main>.items-card,
+ .model1-document-page .doc-main>.doc-card:last-child{grid-column:1}
+ .model1-document-page .doc-side{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+ .model1-document-page .doc-side{grid-template-columns:1fr}
+ .model1-document-page .doc-main>.doc-card:last-child .formgrid{grid-template-columns:1fr}
+ .model1-document-page .items-scroll{max-height:320px}
+}
+
 </style></head><body>
 <div class="app">
 <aside class="sidebar"><div class="brand">MY INVOICE PRIMEBOOK<small>Billing & Business Manager</small></div><div class="nav">
@@ -257,7 +330,7 @@ body.prime-dark .doc-side .totals .grand{background:#253646;color:#e5edf4}
 </div>
 <div class="contentgrid"><div class="panel"><h3>Recent invoices</h3><div id="recentTable"></div></div><div class="panel"><h3>Quick actions</h3><div class="actions"><button class="primary" onclick="go('billing')">Create Bill</button><button class="soft" onclick="go('customers')">Add Customer</button><button class="soft" onclick="go('suppliers')">＋ Add Supplier</button><button class="soft" onclick="go('products')">Add Product</button><button class="soft" onclick="openQuotation()">Create Quotation</button><button class="soft" onclick="go('vouchers')">Create Voucher</button><button class="soft" onclick="go('purchase')">Purchase History</button></div><p class="muted small" style="margin-top:18px">Tip: Add your products and customers in their respective pages to select them quickly while billing.</p></div></div><div class="panel section" id="dashLedgerPanel"><div class="toolbar"><h3 style="margin:0;flex:1">Ledger Viewer</h3><button class="soft" onclick="openLedgerViewer(document.getElementById('dvLedger').value)">Open full ledger</button><button class="soft" onclick="go('glAccounts')">Ledger Accounts</button><button class="soft" onclick="go('glBalance')">Balance Sheet</button></div><div class="toolbar"><select id="dvLedger" onchange="glRenderStatement('dv')" style="min-width:260px"></select><label class="small muted">From</label><input type="date" id="dvFrom" onchange="glRenderStatement('dv')"><label class="small muted">To</label><input type="date" id="dvTo" onchange="glRenderStatement('dv')"><button class="gray" onclick="glClearDates('dv')">All dates</button></div><div id="dvOut"></div></div>
 <div class="panel section"><div class="toolbar"><h3 style="margin:0;flex:1">Purchase History</h3><button class="soft" onclick="go('purchase')">View All Purchases</button></div><div id="dashPurchaseHistory"></div></div></section>
-<section class="page hidden" id="billing"><div class="top"><div><h1>Create Bill</h1><p>Create and manage sales invoices. Quotations are handled on their own page.</p></div><div class="actions"><button class="gray" onclick="resetBill()">Clear</button><button class="soft" onclick="previewBill()">Preview / Print</button><button class="primary" onclick="saveBill()">Save Bill</button></div></div>
+<section class="page hidden model1-document-page" id="billing"><div class="top"><div><h1>Create Bill</h1><p>Create and manage sales invoices. Quotations are handled on their own page.</p></div><div class="actions"><button class="gray" onclick="resetBill()">Clear</button><button class="soft" onclick="previewBill()">Preview / Print</button><button class="primary" onclick="saveBill()">Save Bill</button></div></div>
 <div class="doc-layout"><div class="doc-main">
 <div class="panel doc-card"><div class="doc-card-h"><span class="doc-ico">1</span><div><h3>Document details</h3><small>Type, number, date and tax type</small></div></div><div class="formgrid four"><div class="field"><label>Document Type</label><select id="docType"><option>Tax Invoice</option><option>Proforma Invoice</option><option>Delivery Challan</option><option>Cash Bill</option></select></div><div class="field"><label>Invoice Number</label><input id="billNo"></div><div class="field"><label>Invoice Date</label><input id="billDate" type="date"></div><div class="field"><label>Tax Type</label><select id="taxMode" onchange="calculate()"><option value="intra">CGST + SGST</option><option value="inter">IGST</option><option value="none">No GST</option></select></div></div></div>
 <div class="panel doc-card"><div class="doc-card-h"><span class="doc-ico">2</span><div><h3>Bill to</h3><small>Select a saved customer or type the details</small></div></div><div class="formgrid three"><div class="field"><label>Customer</label><select id="billCustomer" onchange="fillCustomer()"><option value="">Walk-in / Select customer</option></select></div><div class="field"><label>Customer Name (editable)</label><input id="customerName" placeholder="Customer / company name"></div><div class="field"><label>Phone</label><input id="customerPhone" placeholder="Phone number"></div><div class="field"><label>GSTIN</label><input id="customerGst" placeholder="GSTIN (optional)"></div><div class="field"><label>Place of Supply / State</label><input id="customerState" placeholder="State"></div><div class="field"><label>Address</label><input id="customerAddress" placeholder="Billing address"></div></div></div>
@@ -270,7 +343,7 @@ body.prime-dark .doc-side .totals .grand{background:#253646;color:#e5edf4}
 <aside class="doc-side"><div class="panel doc-card"><h3>Bill summary</h3><div class="totals" id="totals"></div></div>
 <div class="panel doc-card"><h3>Payment</h3><div class="pay-grid"><div class="field"><label>Payment Mode</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option><option>Credit</option><option>Other</option></select></div><div class="field"><label>Payment Received (₹)</label><input id="paidAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()"></div><div class="field"><label>Discount (₹)</label><input id="billDiscount" type="number" min="0" step="0.01" value="0" oninput="calculate()"></div><div class="field"><label>Round Off</label><select id="roundMode" onchange="uiRoundChange('invoice')"><option value="auto">Auto (nearest ₹1)</option><option value="up">Round up (＋ add)</option><option value="down">Round down (− subtract)</option><option value="manual">Manual (＋ / −)</option><option value="none">No round off</option></select></div><div class="field hidden" id="roundManualWrap"><label>Manual round off (₹) — use − to subtract</label><input id="roundManual" type="number" step="0.01" value="0" oninput="calculate()"></div></div><div class="side-actions"><button class="primary" onclick="saveBill()">Save Bill</button><button class="soft" onclick="previewBill()">Preview / Print</button></div></div></aside></div></section>
 
-<section class="page hidden" id="purchase"><div class="top"><div><h1>Purchase Entry</h1><p>Record supplier bills, purchases, input GST and outstanding payable.</p></div><div class="actions"><button class="gray" onclick="clearPurchaseForm()">Clear</button><button class="primary" id="purchaseSaveBtn" onclick="savePurchase()">Save Purchase</button></div></div>
+<section class="page hidden model1-document-page" id="purchase"><div class="top"><div><h1>Purchase Entry</h1><p>Record supplier bills, purchases, input GST and outstanding payable.</p></div><div class="actions"><button class="gray" onclick="clearPurchaseForm()">Clear</button><button class="primary" id="purchaseSaveBtn" onclick="savePurchase()">Save Purchase</button></div></div>
 <div class="doc-layout"><div class="doc-main">
 <div class="panel doc-card"><div class="doc-card-h"><span class="doc-ico">1</span><div><h3>Supplier &amp; bill details</h3><small>Who you bought from and the supplier's bill reference</small></div></div><div class="formgrid four"><div class="field span2"><label>Supplier Name</label><input id="purchaseSupplier" placeholder="Supplier / company name" list="purchaseSupplierList" autocomplete="off"><div class="sup-hint" id="purchaseSupplierHint"></div></div><div class="field"><label>Supplier Invoice No.</label><input id="purchaseRef" placeholder="Supplier bill reference"></div><div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div><div class="field"><label>Payment Type</label><select id="purchasePayment"><option>Credit</option><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div><div class="field"><label>Tax Type</label><select id="purchaseTaxMode" onchange="calculatePurchase()"><option value="intra">CGST + SGST</option><option value="inter">IGST</option><option value="none">No GST</option></select></div><div class="field span2"><label>Notes</label><input id="purchaseNotes" placeholder="Optional notes"></div></div><datalist id="purchaseSupplierList"></datalist><datalist id="productPurchaseList"></datalist></div>
 <div class="panel doc-card items-card"><div class="doc-card-h"><span class="doc-ico">2</span><div><h3>Purchase items</h3><small>Pick from available items, add rows, choose units, show or hide columns</small></div></div>
@@ -828,6 +901,27 @@ document.getElementById('itemRows').innerHTML='';addRow();
 document.getElementById('purchaseRows').innerHTML='';addPurchaseRow();
 refreshAll();
 
+/* Global Enter-to-next-field navigation (keeps multiline textareas unchanged). */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Enter'||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey)return;
+ const el=e.target;
+ if(!(el instanceof HTMLElement))return;
+ if(el.tagName==='TEXTAREA'||el.isContentEditable)return;
+ if(el.id==='globalSearch'||el.tagName==='BUTTON'||el.type==='button'||el.type==='submit'||el.type==='reset')return;
+ /* Invoice and purchase item grids already have their own same-column next-row handler. */
+ if(el.closest('#itemRows,#purchaseRows'))return;
+ if(!['INPUT','SELECT'].includes(el.tagName))return;
+ const page=el.closest('.page')||document.querySelector('.page:not(.hidden)')||document;
+ const candidates=[...page.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([disabled]),select:not([disabled]),button:not([disabled]),textarea:not([disabled])')]
+  .filter(x=>x!==el&&!x.readOnly&&!x.closest('.hidden')&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&x.tabIndex!==-1);
+ const current=[...page.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([disabled]),select:not([disabled]),button:not([disabled]),textarea:not([disabled])')]
+  .filter(x=>!x.readOnly&&!x.closest('.hidden')&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&x.tabIndex!==-1);
+ const index=current.indexOf(el);
+ if(index<0)return;
+ e.preventDefault();
+ const next=current[index+1];
+ if(next){next.focus({preventScroll:false});if(next.tagName==='INPUT'&&typeof next.select==='function'&&!['date','checkbox','radio','file','color'].includes(next.type))next.select();}
+},true);
 </script></body></html>
 
 <style>
