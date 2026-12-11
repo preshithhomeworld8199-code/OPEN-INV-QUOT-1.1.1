@@ -235,77 +235,179 @@ body.prime-dark .colmgr-body{background:#1b2a39;color:#e5edf4;border-color:#3444
 body.prime-dark .doc-side .totals .grand{background:#253646;color:#e5edf4}
 
 
-/* MODEL 1 — compact classic Tally-style document workspace */
-.model1-document-page .top{margin-bottom:10px;padding-bottom:9px}
-.model1-document-page .top h1{font-size:20px}
-.model1-document-page .top p{margin-top:2px}
-.model1-document-page .top .actions{gap:6px}
-.model1-document-page .top button{padding:7px 10px}
-.model1-document-page .doc-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:stretch}
-.model1-document-page .doc-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
-.model1-document-page .doc-card{padding:10px 12px!important;border-radius:7px;box-shadow:none}
-.model1-document-page .doc-card-h{gap:8px;margin-bottom:8px;padding-bottom:7px}
-.model1-document-page .doc-card-h h3,.model1-document-page .doc-side h3{font-size:13px!important}
-.model1-document-page .doc-card-h small{font-size:10.5px}
-.model1-document-page .doc-ico{width:22px;height:22px;min-width:22px;font-size:11px}
-.model1-document-page .doc-card .field{gap:3px}
-.model1-document-page .doc-card .field label{font-size:10.5px}
-.model1-document-page .doc-card input,.model1-document-page .doc-card select,
-.model1-document-page .doc-card textarea{min-height:30px;padding:5px 7px;font-size:12px;border-radius:5px}
-.model1-document-page .doc-card .formgrid{gap:7px 9px}
-.model1-document-page .doc-main>.doc-card:nth-child(1),
-.model1-document-page .doc-main>.doc-card:nth-child(2){grid-column:span 1}
-.model1-document-page .doc-main>.items-card{grid-column:1/-1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.model1-document-page .doc-main>.doc-card:last-child{grid-column:1/-1}
-.model1-document-page .items-toolbar{gap:6px;margin-bottom:7px}
-.model1-document-page .items-toolbar select{min-width:170px;padding:6px 8px}
-.model1-document-page .items-toolbar button{padding:6px 9px;font-size:11px}
-.model1-document-page .items-toolbar .addn input{height:30px;padding:4px;width:48px!important}
-.model1-document-page .items-toolbar .addn button{height:30px}
-.model1-document-page .avail{margin-bottom:7px}
-.model1-document-page .avail>summary{padding:6px 9px;font-size:11px}
-.model1-document-page .avail-body{padding:0 9px 8px}
-.model1-document-page .avail-body .gl-chips{max-height:76px;overflow:auto}
-.model1-document-page .items-scroll{max-height:260px;overflow:auto;overscroll-behavior:contain}
-.model1-document-page .items-table{font-size:11px}
-.model1-document-page .items-table th{padding:6px 6px;font-size:10px;white-space:nowrap}
-.model1-document-page .items-table td{padding:4px 5px}
-.model1-document-page .items-table td input,.model1-document-page .items-table td select{padding:4px 5px;min-height:27px;font-size:11px}
-.model1-document-page .items-foot{font-size:10px;margin-top:5px}
-.model1-document-page .doc-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:static;align-items:start}
-.model1-document-page .doc-side .doc-card{padding:10px 12px!important}
-.model1-document-page .doc-side h3{margin-bottom:6px!important}
-.model1-document-page .doc-side .totals div{padding:4px 0;font-size:11px}
-.model1-document-page .doc-side .totals .grand{font-size:15px;padding:6px 7px}
-.model1-document-page .doc-side .pay-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
-.model1-document-page .doc-side .field{margin:0}
-.model1-document-page .doc-side .field label{font-size:10px}
-.model1-document-page .doc-side .field input,.model1-document-page .doc-side .field select{min-height:29px;padding:4px 6px;font-size:11px}
-.model1-document-page .doc-side .side-actions{display:flex;gap:6px;margin-top:7px}
-.model1-document-page .doc-side .side-actions button{width:auto;flex:1;padding:7px 9px;font-size:11px}
-#purchase.model1-document-page .doc-main{grid-template-columns:minmax(0,1fr)}
-#purchase.model1-document-page .doc-main>.doc-card{grid-column:1}
-#purchase.model1-document-page .doc-main>.items-card .items-scroll{max-height:310px}
-#purchase.model1-document-page>.panel{margin-top:9px!important}
-#billing.model1-document-page .doc-main>.doc-card:last-child .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#billing.model1-document-page .doc-main>.doc-card:last-child textarea{min-height:48px}
-@media(min-width:1500px){
- .model1-document-page .items-scroll{max-height:330px}
- #purchase.model1-document-page .doc-main>.items-card .items-scroll{max-height:380px}
+/* ==========================================================
+   MODEL 5 — CORPORATE CLEAN + EXTRA COLOUR ACCENTS
+   Visual-only layer: no application logic or data behaviour
+   ========================================================== */
+:root{
+  --navy:#12304a;--blue:#2563eb;--bg:#f3f7fb;--text:#172b3f;
+  --muted:#647b90;--border:#dce6ef;--white:#fff;--green:#15966b;--red:#dc4c5a;
+  --teal:#0d9488;--cyan:#0891b2;--violet:#7655d9;--orange:#e58a27;
+  --pink:#d65391;--soft-blue:#edf4ff;--soft-teal:#e9fbf7;
 }
-@media(max-width:1050px){
- .model1-document-page .doc-main{grid-template-columns:1fr}
- .model1-document-page .doc-main>.doc-card:nth-child(1),
- .model1-document-page .doc-main>.doc-card:nth-child(2),
- .model1-document-page .doc-main>.items-card,
- .model1-document-page .doc-main>.doc-card:last-child{grid-column:1}
- .model1-document-page .doc-side{grid-template-columns:1fr 1fr}
-}
-@media(max-width:680px){
- .model1-document-page .doc-side{grid-template-columns:1fr}
- .model1-document-page .doc-main>.doc-card:last-child .formgrid{grid-template-columns:1fr}
- .model1-document-page .items-scroll{max-height:320px}
-}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.main{background:linear-gradient(180deg,#f8fbff 0%,#f1f6fb 100%)}
+.sidebar{background:linear-gradient(180deg,#12304a 0%,#0d263c 100%);box-shadow:5px 0 22px rgba(18,48,74,.10)}
+.brand{color:#fff;letter-spacing:.7px}.brand small{color:#9fc3dc}
+.nav{gap:5px;padding:4px 0}
+.nav button{position:relative;border:1px solid transparent;border-left:3px solid transparent;border-radius:9px;color:#d5e5f1;transition:background .18s,border-color .18s,transform .18s}
+.nav button:nth-child(6n+1){--nav-accent:#42a5f5}.nav button:nth-child(6n+2){--nav-accent:#2dd4bf}.nav button:nth-child(6n+3){--nav-accent:#fbbf24}.nav button:nth-child(6n+4){--nav-accent:#a78bfa}.nav button:nth-child(6n+5){--nav-accent:#fb923c}.nav button:nth-child(6n){--nav-accent:#f472b6}
+.nav button:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.10);border-left-color:var(--nav-accent);color:#fff;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(90deg,rgba(37,99,235,.34),rgba(13,148,136,.18));border-color:rgba(125,190,255,.20);border-left:4px solid var(--nav-accent);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}
+.sidefoot{color:#9fc3dc;border-top:1px solid rgba(190,220,240,.15)}
+.prime-topbar{background:rgba(255,255,255,.96);border-bottom:1px solid #dce7f0;box-shadow:0 4px 16px rgba(30,64,95,.06)}
+.prime-company-mark{background:linear-gradient(135deg,#2563eb,#0d9488);border-radius:10px;box-shadow:0 4px 10px #2563eb30}
+.prime-search-wrap{background:#f3f8fd;border-color:#d8e5f0;border-radius:10px}
+.prime-icon-btn{background:#edf4fb;color:#28506f;border:1px solid #d5e3ef;border-radius:9px}
+.prime-icon-btn:hover{background:#dcecff;color:#174b80;border-color:#9fc5ed}
+.prime-top-btn{background:linear-gradient(135deg,#2563eb,#0d9488);border-radius:9px;box-shadow:0 4px 10px #2563eb25}
+.page>.top{padding:2px 0 13px;border-bottom:1px solid #dce7f0;margin-bottom:20px}
+.page>.top h1{color:#173b59;font-size:25px;letter-spacing:-.35px}
+.page>.top p{color:#6b8297}
+.panel,.card{border:1px solid #dce6ef;border-radius:15px;box-shadow:0 5px 18px rgba(27,65,98,.055);background:#fff}
+.panel h3{color:#1d4565}
+button{border-radius:9px;transition:filter .15s,transform .15s,box-shadow .15s}
+button:hover{filter:brightness(.98);transform:translateY(-1px);box-shadow:0 4px 10px rgba(31,69,105,.12)}
+button.primary{background:linear-gradient(135deg,#2563eb,#1d70d5);color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.18)}
+button.soft{background:#e9f2ff;color:#1d5db5;border:1px solid #c8dcfa}
+button.gray{background:#edf2f7;color:#3d5870;border:1px solid #d9e4ed}
+button.danger{background:#fff0f1;color:#c43c4c;border:1px solid #f6cbd0}
+button.success{background:#e8faf3;color:#087e58;border:1px solid #b9ecd8}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(37,99,235,.18);outline-offset:1px}
+.field label{color:#3e607b;font-weight:750;letter-spacing:.1px}
+.field input,.field select,.field textarea,input,select,textarea{border:1px solid #d4e0ea;background:#fbfdff;color:#18364f;border-radius:9px;transition:border-color .15s,box-shadow .15s,background .15s}
+.field input:hover,.field select:hover,.field textarea:hover,input:hover,select:hover,textarea:hover{border-color:#9dbbd5}
+.field input:focus,.field select:focus,.field textarea:focus,input:focus,select:focus,textarea:focus{border-color:#4c91e8;box-shadow:0 0 0 3px rgba(37,99,235,.10);background:#fff;outline:0}
+input[type=checkbox],input[type=radio]{accent-color:#2563eb}
+th{background:#edf4fa;color:#385a75;font-weight:800}
+tbody tr:nth-child(even){background:#fbfdff}tbody tr:hover{background:#f0f7ff}
+.pill{border:1px solid transparent}.pill.paid{background:#e5f8ef;color:#08794f;border-color:#bcebd4}.pill.partial{background:#fff6df;color:#9b6509;border-color:#f4df9f}.pill.unpaid{background:#fff0f1;color:#bd3345;border-color:#f5c6ce}
+.toolbar input,.toolbar select{border-radius:9px}
+
+/* Invoice + quotation editor workspace */
+#billing .top{align-items:center}
+#billing .top h1{color:#1d4f80}
+#billing .top .actions{gap:8px}
+#billing .doc-layout{grid-template-columns:minmax(0,1fr) 315px;gap:18px;align-items:start}
+#billing .doc-main{gap:16px}
+#billing .doc-card{position:relative;overflow:hidden;border:1px solid #dce8f2;border-radius:15px;padding:18px 19px!important;box-shadow:0 5px 16px rgba(32,79,117,.055)}
+#billing .doc-main>.doc-card:nth-child(1){border-top:4px solid #3987e8}
+#billing .doc-main>.doc-card:nth-child(2){border-top:4px solid #13a58e}
+#billing .doc-main>.doc-card:nth-child(3){border-top:4px solid #e6a23c}
+#billing .doc-main>.doc-card:nth-child(4){border-top:4px solid #8b70df}
+#billing .doc-card-h{border-bottom:1px solid #e4edf4;padding-bottom:13px;margin-bottom:16px}
+#billing .doc-card-h h3{color:#244e70;font-size:15px}
+#billing .doc-card-h small{color:#7890a5}
+#billing .doc-ico{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#0d9488);box-shadow:0 3px 8px rgba(37,99,235,.18)}
+#billing .doc-main>.doc-card:nth-child(2) .doc-ico{background:linear-gradient(135deg,#0d9488,#22b8a2)}
+#billing .doc-main>.doc-card:nth-child(3) .doc-ico{background:linear-gradient(135deg,#e59a2d,#f1bd52)}
+#billing .doc-main>.doc-card:nth-child(4) .doc-ico{background:linear-gradient(135deg,#7655d9,#a18be9)}
+#billing .doc-side{gap:15px;position:sticky;top:84px}
+#billing .doc-side .doc-card{border-radius:15px;border:1px solid #d8e6f0;padding:18px!important}
+#billing .doc-side>.doc-card:first-child{border-top:4px solid #0d9488;background:linear-gradient(180deg,#f5fffc,#fff 38%)}
+#billing .doc-side>.doc-card:nth-child(2){border-top:4px solid #2563eb}
+#billing .doc-side h3{color:#1d4f70}
+#billing .doc-side .totals div{border-bottom:1px dashed #dce8f1;color:#49657c}
+#billing .doc-side .totals .grand{background:linear-gradient(90deg,#e9f4ff,#e8fbf5);border:1px solid #c6e3f3;border-radius:10px;color:#174f79;padding:12px;margin-top:8px;font-size:19px}
+#billing .doc-side .pay-grid{gap:12px}
+#billing .doc-side .side-actions{grid-template-columns:1fr 1fr}
+#billing .doc-side .side-actions button{min-height:42px}
+#billing .items-toolbar{padding:10px;background:#f2f8fd;border:1px solid #dce9f3;border-radius:11px}
+#billing .items-toolbar .soft{background:#e8f2ff}
+#billing .colmgr>summary,#billing .avail>summary{cursor:pointer;font-weight:750;color:#285a7e}
+#billing .colmgr>summary{padding:8px 11px;border-radius:8px;background:#e9f3ff;border:1px solid #d2e4f7}
+#billing .avail{border:1px solid #dbe8f1;background:#f8fcff;border-radius:11px;margin:10px 0 13px;padding:10px 12px}
+#billing .avail>summary{color:#0d8179}
+#billing .avail-body{padding-top:10px}
+#billing .gl-chips{gap:7px}
+#billing .gl-chip{border-radius:9px;border:1px solid #c9e2ef;background:#edf8fc;color:#17627c}
+#billing .items-scroll{border:1px solid #d7e4ee;border-radius:11px;box-shadow:inset 0 1px 3px rgba(30,70,100,.03)}
+#billing .items-table{min-width:1040px}
+#billing .items-table th{background:linear-gradient(90deg,#245b8a,#167d91)!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.12);padding:12px 9px}
+#billing .items-table tbody tr:nth-child(even){background:#f8fbfe}
+#billing .items-table tbody tr:hover{background:#eaf5ff}
+#billing .items-table td{border-bottom:1px solid #e5edf4}
+#billing .items-table td input,#billing .items-table td select{background:#fff;border:1px solid #e0e9f0;border-radius:7px}
+#billing .items-table td input:focus,#billing .items-table td select:focus{border-color:#3987e8;box-shadow:0 0 0 2px #3987e820}
+#billing .items-foot{color:#6c8498;background:#f5f9fc;border:1px dashed #cddde9;border-radius:9px;padding:10px 12px;margin-top:10px}
+#billing .doc-side .field label{color:#3b6584}
+#billing .doc-side .field input,#billing .doc-side .field select{min-height:40px}
+
+/* Purchase workspace: supplier, stock lines and payment have distinct accents */
+#purchase .top h1{color:#187b75}
+#purchase .doc-layout{grid-template-columns:minmax(0,1fr) 315px;gap:18px}
+#purchase .doc-main{gap:16px}
+#purchase .doc-card{border:1px solid #dce8f0;border-radius:15px;padding:18px 19px!important;box-shadow:0 5px 16px rgba(32,79,117,.055)}
+#purchase .doc-main>.doc-card:first-child{border-top:4px solid #0d9488}
+#purchase .doc-main>.doc-card:nth-child(2){border-top:4px solid #e6a23c}
+#purchase .doc-card-h{border-bottom:1px solid #e3edf3;padding-bottom:13px;margin-bottom:16px}
+#purchase .doc-card-h h3{color:#24536e}
+#purchase .doc-card-h .doc-ico{background:linear-gradient(135deg,#0d9488,#22b8a2)}
+#purchase .doc-main>.doc-card:nth-child(2) .doc-ico{background:linear-gradient(135deg,#e59a2d,#f1bd52)}
+#purchase .doc-side{gap:15px;position:sticky;top:84px}
+#purchase .doc-side>.doc-card:first-child{border-top:4px solid #e59a2d;background:linear-gradient(180deg,#fffaf1,#fff 45%)}
+#purchase .doc-side>.doc-card:nth-child(2){border-top:4px solid #0d9488}
+#purchase .doc-side .totals div{border-bottom:1px dashed #e7e3d9;color:#526a7d}
+#purchase .doc-side .totals .grand{background:linear-gradient(90deg,#fff5df,#e9fbf7);border:1px solid #f0dfb5;border-radius:10px;color:#77521b;padding:12px;margin-top:8px;font-size:19px}
+#purchase .items-toolbar{padding:10px;background:#fff9ee;border:1px solid #f1e2c5;border-radius:11px}
+#purchase .colmgr>summary{padding:8px 11px;border-radius:8px;background:#fff2d9;border:1px solid #f2dfb6}
+#purchase .avail{border:1px solid #d9ece8;background:#f5fcfa;border-radius:11px;margin:10px 0 13px;padding:10px 12px}
+#purchase .avail>summary{color:#0b8177}
+#purchase .items-scroll{border:1px solid #d7e4ee;border-radius:11px}
+#purchase .items-table th{background:linear-gradient(90deg,#137e78,#279c8d)!important;color:#fff!important;padding:12px 9px}
+#purchase .items-table tbody tr:nth-child(even){background:#f8fcfb}
+#purchase .items-table tbody tr:hover{background:#e9f8f4}
+#purchase .items-table td{border-bottom:1px solid #e2eeeb}
+#purchase .items-table td input,#purchase .items-table td select{border:1px solid #e0ebe8;border-radius:7px}
+#purchase .items-table td input:focus,#purchase .items-table td select:focus{border-color:#20a28e;box-shadow:0 0 0 2px #20a28e22}
+#purchase>.panel:last-child{margin-top:18px!important;border-top:4px solid #3987e8}
+#purchaseRegister table th{background:#eaf3fb;color:#315a78}
+#purchaseRegister .actions{gap:6px}
+
+/* Quotations register and quotation editor state */
+#quotations>.top h1{color:#6b55bd}
+#quotations>.top .primary{background:linear-gradient(135deg,#7655d9,#3987e8)}
+#quotations>.panel{border-top:4px solid #8b70df;padding:19px}
+#quotations .toolbar{padding:11px;background:#f6f3ff;border:1px solid #e5defb;border-radius:11px}
+#quotations .toolbar input{background:#fff;min-width:min(360px,100%)}
+#quotations #quotationCount{background:#eee9ff;color:#6650b2;border:1px solid #d9cffb;padding:6px 10px;border-radius:20px;font-weight:750}
+#quotationTable{overflow-x:auto;border:1px solid #e2e8f0;border-radius:11px}
+#quotationTable table{min-width:650px;border-collapse:separate;border-spacing:0}
+#quotationTable th{background:linear-gradient(90deg,#6b55bd,#4d7ec8);color:#fff;padding:13px 11px}
+#quotationTable td{padding:12px 11px;border-bottom:1px solid #e8e5f5}
+#quotationTable tbody tr:nth-child(even){background:#fbfaff}
+#quotationTable tbody tr:hover{background:#f1efff}
+#quotationTable td:nth-child(2) b{color:#634eb1}
+#quotationTable td:nth-child(4){font-weight:800;color:#167b70}
+#quotationTable .actions button{padding:7px 10px}
+#quotationTable .empty{padding:42px 18px;color:#766b9e;background:#fbfaff}
+
+/* More colour on shared controls, chips, action links and tables */
+.actions{gap:7px}
+.actions button{border-radius:8px}
+.gl-chip:hover{border-color:#70b7d6;background:#e5f5fb}
+details>summary{transition:color .15s}
+.toast{background:linear-gradient(120deg,#12304a,#176b78);box-shadow:0 8px 22px rgba(18,48,74,.22);border:1px solid rgba(255,255,255,.12)}
+
+/* Preserve the existing dark-mode toggle while carrying the new accents across it */
+body.prime-dark{--bg:#111f2d;--text:#e4edf5;--muted:#a0b5c6;--border:#34495b;background:#111f2d;color:#e4edf5}
+body.prime-dark .main{background:#111f2d}
+body.prime-dark .page>.top h1,body.prime-dark .panel h3,body.prime-dark .doc-card-h h3{color:#d8eaff}
+body.prime-dark .panel,body.prime-dark .card,body.prime-dark #billing .doc-card,body.prime-dark #purchase .doc-card,body.prime-dark #quotations>.panel{background:#1b2d3e;border-color:#344c60;color:#e4edf5}
+body.prime-dark .field label,body.prime-dark .doc-side .field label{color:#b8d2e5}
+body.prime-dark input,body.prime-dark select,body.prime-dark textarea,body.prime-dark .field input,body.prime-dark .field select,body.prime-dark .field textarea{background:#15283a;color:#e4edf5;border-color:#40576a}
+body.prime-dark #billing .items-toolbar,body.prime-dark #purchase .items-toolbar,body.prime-dark #quotations .toolbar{background:#20364a;border-color:#40576a}
+body.prime-dark #billing .items-table tbody tr:nth-child(even),body.prime-dark #purchase .items-table tbody tr:nth-child(even),body.prime-dark #quotationTable tbody tr:nth-child(even){background:#1c3042}
+body.prime-dark #billing .items-table tbody tr:hover,body.prime-dark #purchase .items-table tbody tr:hover,body.prime-dark #quotationTable tbody tr:hover{background:#263f55}
+body.prime-dark #billing .doc-side>.doc-card:first-child,body.prime-dark #purchase .doc-side>.doc-card:first-child{background:#1b3442}
+body.prime-dark #billing .doc-side .totals .grand,body.prime-dark #purchase .doc-side .totals .grand{background:#234154;color:#e4f4ff;border-color:#3d6378}
+body.prime-dark #quotationTable,body.prime-dark #billing .items-scroll,body.prime-dark #purchase .items-scroll{border-color:#40576a}
+body.prime-dark #quotationTable td{border-color:#34495b}
+body.prime-dark .prime-topbar{background:#1b2d3e;border-color:#34495b}
+body.prime-dark .prime-top-left b{color:#e4edf5}
+
+@media(max-width:1150px){#billing .doc-layout,#purchase .doc-layout{grid-template-columns:1fr}#billing .doc-side,#purchase .doc-side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#billing .doc-side,#purchase .doc-side{grid-template-columns:1fr}#billing .doc-card,#purchase .doc-card{padding:14px!important}#billing .top .actions{width:100%;flex-wrap:wrap}#billing .top .actions button{flex:1}#quotations>.panel{padding:12px}#quotationTable .actions{min-width:170px}}
 
 </style></head><body>
 <div class="app">
@@ -330,7 +432,7 @@ body.prime-dark .doc-side .totals .grand{background:#253646;color:#e5edf4}
 </div>
 <div class="contentgrid"><div class="panel"><h3>Recent invoices</h3><div id="recentTable"></div></div><div class="panel"><h3>Quick actions</h3><div class="actions"><button class="primary" onclick="go('billing')">Create Bill</button><button class="soft" onclick="go('customers')">Add Customer</button><button class="soft" onclick="go('suppliers')">＋ Add Supplier</button><button class="soft" onclick="go('products')">Add Product</button><button class="soft" onclick="openQuotation()">Create Quotation</button><button class="soft" onclick="go('vouchers')">Create Voucher</button><button class="soft" onclick="go('purchase')">Purchase History</button></div><p class="muted small" style="margin-top:18px">Tip: Add your products and customers in their respective pages to select them quickly while billing.</p></div></div><div class="panel section" id="dashLedgerPanel"><div class="toolbar"><h3 style="margin:0;flex:1">Ledger Viewer</h3><button class="soft" onclick="openLedgerViewer(document.getElementById('dvLedger').value)">Open full ledger</button><button class="soft" onclick="go('glAccounts')">Ledger Accounts</button><button class="soft" onclick="go('glBalance')">Balance Sheet</button></div><div class="toolbar"><select id="dvLedger" onchange="glRenderStatement('dv')" style="min-width:260px"></select><label class="small muted">From</label><input type="date" id="dvFrom" onchange="glRenderStatement('dv')"><label class="small muted">To</label><input type="date" id="dvTo" onchange="glRenderStatement('dv')"><button class="gray" onclick="glClearDates('dv')">All dates</button></div><div id="dvOut"></div></div>
 <div class="panel section"><div class="toolbar"><h3 style="margin:0;flex:1">Purchase History</h3><button class="soft" onclick="go('purchase')">View All Purchases</button></div><div id="dashPurchaseHistory"></div></div></section>
-<section class="page hidden model1-document-page" id="billing"><div class="top"><div><h1>Create Bill</h1><p>Create and manage sales invoices. Quotations are handled on their own page.</p></div><div class="actions"><button class="gray" onclick="resetBill()">Clear</button><button class="soft" onclick="previewBill()">Preview / Print</button><button class="primary" onclick="saveBill()">Save Bill</button></div></div>
+<section class="page hidden" id="billing"><div class="top"><div><h1>Create Bill</h1><p>Create and manage sales invoices. Quotations are handled on their own page.</p></div><div class="actions"><button class="gray" onclick="resetBill()">Clear</button><button class="soft" onclick="previewBill()">Preview / Print</button><button class="primary" onclick="saveBill()">Save Bill</button></div></div>
 <div class="doc-layout"><div class="doc-main">
 <div class="panel doc-card"><div class="doc-card-h"><span class="doc-ico">1</span><div><h3>Document details</h3><small>Type, number, date and tax type</small></div></div><div class="formgrid four"><div class="field"><label>Document Type</label><select id="docType"><option>Tax Invoice</option><option>Proforma Invoice</option><option>Delivery Challan</option><option>Cash Bill</option></select></div><div class="field"><label>Invoice Number</label><input id="billNo"></div><div class="field"><label>Invoice Date</label><input id="billDate" type="date"></div><div class="field"><label>Tax Type</label><select id="taxMode" onchange="calculate()"><option value="intra">CGST + SGST</option><option value="inter">IGST</option><option value="none">No GST</option></select></div></div></div>
 <div class="panel doc-card"><div class="doc-card-h"><span class="doc-ico">2</span><div><h3>Bill to</h3><small>Select a saved customer or type the details</small></div></div><div class="formgrid three"><div class="field"><label>Customer</label><select id="billCustomer" onchange="fillCustomer()"><option value="">Walk-in / Select customer</option></select></div><div class="field"><label>Customer Name (editable)</label><input id="customerName" placeholder="Customer / company name"></div><div class="field"><label>Phone</label><input id="customerPhone" placeholder="Phone number"></div><div class="field"><label>GSTIN</label><input id="customerGst" placeholder="GSTIN (optional)"></div><div class="field"><label>Place of Supply / State</label><input id="customerState" placeholder="State"></div><div class="field"><label>Address</label><input id="customerAddress" placeholder="Billing address"></div></div></div>
@@ -343,7 +445,7 @@ body.prime-dark .doc-side .totals .grand{background:#253646;color:#e5edf4}
 <aside class="doc-side"><div class="panel doc-card"><h3>Bill summary</h3><div class="totals" id="totals"></div></div>
 <div class="panel doc-card"><h3>Payment</h3><div class="pay-grid"><div class="field"><label>Payment Mode</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option><option>Credit</option><option>Other</option></select></div><div class="field"><label>Payment Received (₹)</label><input id="paidAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()"></div><div class="field"><label>Discount (₹)</label><input id="billDiscount" type="number" min="0" step="0.01" value="0" oninput="calculate()"></div><div class="field"><label>Round Off</label><select id="roundMode" onchange="uiRoundChange('invoice')"><option value="auto">Auto (nearest ₹1)</option><option value="up">Round up (＋ add)</option><option value="down">Round down (− subtract)</option><option value="manual">Manual (＋ / −)</option><option value="none">No round off</option></select></div><div class="field hidden" id="roundManualWrap"><label>Manual round off (₹) — use − to subtract</label><input id="roundManual" type="number" step="0.01" value="0" oninput="calculate()"></div></div><div class="side-actions"><button class="primary" onclick="saveBill()">Save Bill</button><button class="soft" onclick="previewBill()">Preview / Print</button></div></div></aside></div></section>
 
-<section class="page hidden model1-document-page" id="purchase"><div class="top"><div><h1>Purchase Entry</h1><p>Record supplier bills, purchases, input GST and outstanding payable.</p></div><div class="actions"><button class="gray" onclick="clearPurchaseForm()">Clear</button><button class="primary" id="purchaseSaveBtn" onclick="savePurchase()">Save Purchase</button></div></div>
+<section class="page hidden" id="purchase"><div class="top"><div><h1>Purchase Entry</h1><p>Record supplier bills, purchases, input GST and outstanding payable.</p></div><div class="actions"><button class="gray" onclick="clearPurchaseForm()">Clear</button><button class="primary" id="purchaseSaveBtn" onclick="savePurchase()">Save Purchase</button></div></div>
 <div class="doc-layout"><div class="doc-main">
 <div class="panel doc-card"><div class="doc-card-h"><span class="doc-ico">1</span><div><h3>Supplier &amp; bill details</h3><small>Who you bought from and the supplier's bill reference</small></div></div><div class="formgrid four"><div class="field span2"><label>Supplier Name</label><input id="purchaseSupplier" placeholder="Supplier / company name" list="purchaseSupplierList" autocomplete="off"><div class="sup-hint" id="purchaseSupplierHint"></div></div><div class="field"><label>Supplier Invoice No.</label><input id="purchaseRef" placeholder="Supplier bill reference"></div><div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div><div class="field"><label>Payment Type</label><select id="purchasePayment"><option>Credit</option><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div><div class="field"><label>Tax Type</label><select id="purchaseTaxMode" onchange="calculatePurchase()"><option value="intra">CGST + SGST</option><option value="inter">IGST</option><option value="none">No GST</option></select></div><div class="field span2"><label>Notes</label><input id="purchaseNotes" placeholder="Optional notes"></div></div><datalist id="purchaseSupplierList"></datalist><datalist id="productPurchaseList"></datalist></div>
 <div class="panel doc-card items-card"><div class="doc-card-h"><span class="doc-ico">2</span><div><h3>Purchase items</h3><small>Pick from available items, add rows, choose units, show or hide columns</small></div></div>
@@ -951,112 +1053,180 @@ document.addEventListener('keydown',function(e){
 @media(max-width:900px){.ledger-overview{grid-template-columns:1fr 1fr}.ledger-note{grid-column:1/-1}.ledger-entry-panel .formgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.ledger-hero{align-items:flex-start;flex-direction:column;padding:18px}.ledger-overview{grid-template-columns:1fr}.ledger-note{grid-column:auto}.ledger-select-panel{grid-template-columns:1fr}.ledger-entry-panel .formgrid{grid-template-columns:1fr}}
 
-/* ===== PRIMEBOOK VIBRANT COLOUR + OPTION HIGHLIGHT THEME ===== */
-:root{
- --navy:#172554;--blue:#2563eb;--bg:#f4f7ff;--text:#172033;--muted:#64748b;
- --border:#dbe4f3;--white:#fff;--green:#059669;--red:#e11d48;
- --pb-purple:#7c3aed;--pb-cyan:#0891b2;--pb-orange:#ea580c;--pb-pink:#db2777;
- --pb-yellow:#d97706;--pb-soft:#eef2ff;
+/* ==========================================================
+   MODEL 3 — TALLY-STYLE COMPACT ERP VOUCHER WORKSPACE
+   Layout-only overrides for Invoice, Purchase and Quotation.
+   Existing markup, handlers, calculations, storage and controls
+   are intentionally left unchanged.
+   ========================================================== */
+#billing .top,
+#purchase .top,
+#quotations .top{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 14px;margin-bottom:12px;border:1px solid #d7e3ed;
+  border-left:5px solid #2563eb;border-radius:7px;
+  background:linear-gradient(90deg,#edf5ff 0%,#ffffff 72%);
 }
-body{background:linear-gradient(135deg,#f5f7ff 0%,#f0f9ff 48%,#fff7ed 100%);color:#172033}
-.sidebar{background:linear-gradient(180deg,#172554 0%,#312e81 58%,#4c1d95 100%);border-right:4px solid #f59e0b}
-.brand{color:#fff}
-.brand small{color:#c7d2fe}
-.nav button{position:relative;margin:2px 0;border:1px solid transparent;border-left:4px solid transparent;transition:background .18s,border-color .18s,transform .18s;color:#e0e7ff}
-.nav button:nth-child(6n+1){--nav-accent:#38bdf8}
-.nav button:nth-child(6n+2){--nav-accent:#a78bfa}
-.nav button:nth-child(6n+3){--nav-accent:#34d399}
-.nav button:nth-child(6n+4){--nav-accent:#fbbf24}
-.nav button:nth-child(6n+5){--nav-accent:#fb7185}
-.nav button:nth-child(6n){--nav-accent:#22d3ee}
-.nav button:hover,.nav button.active{background:linear-gradient(90deg,color-mix(in srgb,var(--nav-accent) 26%,#172554),#312e81);border:1px solid color-mix(in srgb,var(--nav-accent) 55%,transparent);border-left:4px solid var(--nav-accent);color:#fff;transform:translateX(2px);box-shadow:0 4px 12px #090f2c55}
-.nav button.active{font-weight:800}
-.prime-topbar{background:linear-gradient(90deg,#fff 0%,#f5f3ff 55%,#eff6ff 100%);border-bottom:2px solid #c4b5fd}
-.prime-company-mark{background:linear-gradient(135deg,#2563eb,#7c3aed 58%,#db2777);box-shadow:0 4px 12px #4f46e544}
-.prime-top-btn{background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 4px 10px #4f46e533}
-.prime-icon-btn{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe}
-.prime-icon-btn:hover{background:#ddd6fe;color:#5b21b6}
-.page>.top{border-bottom:2px solid #dbeafe}
-.page>.top h1{color:#312e81}
-.card,.panel{border:1px solid #dbe4f3;border-radius:12px;box-shadow:0 4px 15px #1e3a8a0d}
-.card{border-top:4px solid #6366f1;transition:transform .18s,box-shadow .18s}
-.card:nth-child(6n+2){border-top-color:#06b6d4}
-.card:nth-child(6n+3){border-top-color:#10b981}
-.card:nth-child(6n+4){border-top-color:#f59e0b}
-.card:nth-child(6n+5){border-top-color:#ec4899}
-.card:nth-child(6n){border-top-color:#8b5cf6}
-.card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #312e8118}
-.metric{color:#3730a3}
-.metriclabel{color:#64748b}
-button{transition:filter .15s,transform .15s,box-shadow .15s}
-button:hover{filter:saturate(1.18);box-shadow:0 3px 10px #1e293b18}
-button:active{transform:translateY(1px)}
-button.primary,.ledger-save{background:linear-gradient(135deg,#2563eb,#6d28d9)!important;color:#fff!important;border:1px solid #4f46e5!important}
-button.soft{background:#ede9fe!important;color:#5b21b6!important;border:1px solid #c4b5fd!important}
-button.gray{background:#e0f2fe!important;color:#075985!important;border:1px solid #bae6fd!important}
-button.danger{background:#ffe4e6!important;color:#be123c!important;border:1px solid #fecdd3!important}
-.prime-dashboard-strip button{border:1px solid #dbe4f3;border-radius:10px;box-shadow:0 2px 8px #1e3a8a0b}
-.prime-dashboard-strip button:nth-child(6n+1){border-left:4px solid #2563eb}
-.prime-dashboard-strip button:nth-child(6n+2){border-left:4px solid #7c3aed}
-.prime-dashboard-strip button:nth-child(6n+3){border-left:4px solid #059669}
-.prime-dashboard-strip button:nth-child(6n+4){border-left:4px solid #d97706}
-.prime-dashboard-strip button:nth-child(6n+5){border-left:4px solid #db2777}
-.prime-dashboard-strip button:nth-child(6n){border-left:4px solid #0891b2}
-.prime-dashboard-strip button:hover{background:#eef2ff;transform:translateY(-2px);border-color:#a5b4fc}
-.prime-dashboard-strip button span{background:#e0e7ff;color:#4338ca}
-.field label{color:#4338ca!important;font-weight:750!important}
-input,select,textarea,.field input,.field select,.field textarea{border:1px solid #cbd5e1;background:#fff;color:#172033;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:0!important;border-color:#6366f1!important;box-shadow:0 0 0 3px #6366f126!important}
-select option{background:#fff;color:#172033;padding:8px}
-select option:checked{background:#ddd6fe;color:#4c1d95}
-th{background:#e0e7ff;color:#3730a3}
-tbody tr:nth-child(even){background:#f8faff}
-tbody tr:hover{background:#eff6ff}
-.pill.paid{background:#d1fae5;color:#065f46}
-.pill.partial{background:#fef3c7;color:#92400e}
-.pill.unpaid{background:#ffe4e6;color:#9f1239}
-.global-search-results button:hover{background:#ede9fe}
-.gl-chip{border-color:#c7d2fe;background:linear-gradient(145deg,#fff,#f5f3ff);color:#3730a3}
-.gl-chip:hover{background:#ede9fe;border-color:#8b5cf6}
-.gl-tabs button,.toolbar button{border-radius:7px}
-.doc-ico{background:linear-gradient(135deg,#2563eb,#7c3aed)}
-.items-table th,.gl-sheet th{background:linear-gradient(90deg,#312e81,#1d4ed8)!important;color:#fff!important}
-.items-table tbody tr:hover{background:#eff6ff}
-.ledger-hero{background:linear-gradient(120deg,#172554,#4338ca 55%,#7c3aed)!important}
-.ledger-summary:nth-child(1){border-top:4px solid #2563eb}
-.ledger-summary:nth-child(2){border-top:4px solid #059669}
-.ledger-summary:nth-child(3){border-top:4px solid #d97706}
-.ledger-select-panel{border-left-color:#7c3aed!important}
-.ledger-entry-panel{border-top-color:#059669!important}
-.ledger-statement th{background:#e0e7ff!important;color:#3730a3!important}
-.voucher-shortcuts,.voucher-hotkeys{background:linear-gradient(90deg,#172554,#4338ca)!important}
-.voucher-head{border-top:3px solid #8b5cf6!important}
-.voucher-grid th{background:#e0e7ff!important;color:#3730a3!important}
-.voucher-grid th:nth-child(3){background:#dbeafe!important;color:#1d4ed8!important}
-.voucher-grid th:nth-child(4){background:#ffedd5!important;color:#c2410c!important}
-.voucher-totals .grand{background:#d1fae5!important;border-color:#6ee7b7!important;color:#065f46!important}
-.toast{background:linear-gradient(100deg,#312e81,#2563eb)!important;box-shadow:0 8px 24px #1e1b4b44}
-a,.gl-link{color:#4f46e5}
-a:hover,.gl-link:hover{color:#db2777}
-@media(max-width:760px){.nav button{border-radius:7px}.prime-topbar{background:#fff}}
-/* Dark mode keeps the same accent palette with readable contrast. */
-body.prime-dark{background:#111827;color:#e5e7eb}
-body.prime-dark .sidebar{background:linear-gradient(180deg,#111827,#312e81 70%,#4c1d95);border-right-color:#f59e0b}
-body.prime-dark .prime-topbar{background:linear-gradient(90deg,#1f2937,#25204a);border-bottom-color:#4f46e5}
-body.prime-dark .page>.top h1,body.prime-dark .field label{color:#c4b5fd!important}
-body.prime-dark .card,body.prime-dark .panel,body.prime-dark .ledger-summary,body.prime-dark .ledger-select-panel,body.prime-dark .ledger-entry-panel,body.prime-dark .ledger-statement{background:#1f2937;color:#e5e7eb;border-color:#475569}
-body.prime-dark input,body.prime-dark select,body.prime-dark textarea,body.prime-dark .field input,body.prime-dark .field select,body.prime-dark .field textarea{background:#111827!important;color:#e5e7eb!important;border-color:#475569!important}
-body.prime-dark select option{background:#1f2937;color:#e5e7eb}
-body.prime-dark th,body.prime-dark .ledger-statement th{background:#312e81!important;color:#ede9fe!important}
-body.prime-dark tbody tr:nth-child(even){background:#263449}
-body.prime-dark tbody tr:hover{background:#303b59}
-body.prime-dark .prime-dashboard-strip button{background:#1f2937;color:#e5e7eb;border-color:#475569}
-body.prime-dark .prime-dashboard-strip button small{color:#cbd5e1}
-body.prime-dark .gl-chip{background:#263449;color:#e0e7ff;border-color:#6366f1}
-body.prime-dark .voucher-grid{background:#1f2937!important}
-body.prime-dark .voucher-grid td input,body.prime-dark .voucher-grid td select{background:#1f2937!important;color:#e5e7eb!important}
-body.prime-dark .voucher-grid td:nth-child(3){background:#172554!important}
-body.prime-dark .voucher-grid td:nth-child(4){background:#431407!important}
-body.prime-dark .doc-side .totals .grand{background:#312e81;color:#fff}
+#billing .top h1,#purchase .top h1,#quotations .top h1{
+  margin:0;color:#173d61;font-size:20px;letter-spacing:.01em;
+}
+#billing .top p,#purchase .top p,#quotations .top p{margin:3px 0 0;font-size:12px;color:#60788e}
+#billing .top .actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+#billing .top button,#purchase .top button,#quotations .top button{
+  min-height:34px;padding:7px 13px;border-radius:5px;font-weight:750;
+}
+
+/* Compact voucher canvas: remove the former narrow right sidebar. */
+#billing .doc-layout,#purchase .doc-layout{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;
+}
+#billing .doc-main,#purchase .doc-main{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px;min-width:0;align-items:start;
+}
+#billing .doc-main>.doc-card,#purchase .doc-main>.doc-card{
+  min-width:0;margin:0;padding:12px 14px!important;
+  border:1px solid #cbd9e5;border-radius:6px;box-shadow:none;
+  background:#fff;overflow:visible;
+}
+/* Voucher header/details take the full row; line-entry table dominates. */
+#billing .doc-main>.doc-card:first-child,
+#purchase .doc-main>.doc-card:first-child,
+#billing .doc-main>.items-card,
+#purchase .doc-main>.items-card{grid-column:1/-1}
+#billing .doc-main>.doc-card:nth-child(2){grid-column:1/-1}
+#billing .doc-main>.doc-card:last-child{grid-column:1/-1}
+#billing .doc-card-h,#purchase .doc-card-h{
+  display:flex;align-items:center;gap:8px;margin:0 0 10px;
+  padding:0 0 8px;border-bottom:1px solid #dce6ef;
+}
+#billing .doc-card-h h3,#purchase .doc-card-h h3{font-size:13px!important;font-weight:800;color:#244b6b}
+#billing .doc-card-h small,#purchase .doc-card-h small{font-size:10.5px;color:#71879a}
+#billing .doc-ico,#purchase .doc-ico{
+  width:25px;height:25px;border-radius:5px;font-size:12px;
+  background:#2563eb;box-shadow:none;
+}
+#billing .doc-card .formgrid,#purchase .doc-card .formgrid{gap:8px 10px}
+#billing .doc-card .field label,#purchase .doc-card .field label{
+  margin-bottom:4px;font-size:11px;font-weight:750;color:#415d75;
+}
+#billing .doc-card input,#billing .doc-card select,#billing .doc-card textarea,
+#purchase .doc-card input,#purchase .doc-card select,#purchase .doc-card textarea{
+  min-height:32px;padding:6px 8px;border-radius:4px;font-size:12px;
+  border-color:#c8d7e4;background:#fff;
+}
+#billing .items-card,#purchase .items-card{border-top:3px solid #0d9488!important}
+#billing .items-toolbar,#purchase .items-toolbar{gap:6px;margin-bottom:8px}
+#billing .items-toolbar select,#purchase .items-toolbar select{min-height:32px;font-size:12px}
+#billing .items-table,#purchase .items-table{border-collapse:separate;border-spacing:0;width:100%;font-size:11.5px}
+#billing .items-table thead th,#purchase .items-table thead th{
+  padding:8px 7px;background:#eaf2fa;color:#214967;
+  border-top:1px solid #cbd9e5;border-bottom:1px solid #b8cada;
+  font-size:10.5px;font-weight:850;white-space:nowrap;
+}
+#billing .items-table tbody td,#purchase .items-table tbody td{
+  padding:5px 6px;border-bottom:1px solid #e3ebf2;vertical-align:middle;
+}
+#billing .items-table tbody tr:nth-child(even),#purchase .items-table tbody tr:nth-child(even){background:#f7fafc}
+#billing .items-table tbody tr:hover,#purchase .items-table tbody tr:hover{background:#edf6ff}
+#billing .items-table td input,#billing .items-table td select,
+#purchase .items-table td input,#purchase .items-table td select{
+  min-height:29px;padding:4px 6px;border-radius:3px;font-size:11.5px;
+}
+#billing .items-foot,#purchase .items-foot{margin-top:7px;font-size:10.5px;color:#6c8295}
+
+/* Summary and payment become compact side-by-side voucher footer panels. */
+#billing .doc-side,#purchase .doc-side{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px;position:static;align-items:stretch;
+}
+#billing .doc-side>.doc-card,#purchase .doc-side>.doc-card{
+  min-width:0;margin:0;padding:11px 14px!important;
+  border:1px solid #cbd9e5;border-radius:6px;box-shadow:none;
+  background:#fff;
+}
+#billing .doc-side h3,#purchase .doc-side h3{
+  margin:0 0 8px!important;padding-bottom:7px;border-bottom:1px solid #dce6ef;
+  color:#244b6b;font-size:13px!important;font-weight:850;
+}
+#billing .doc-side .totals,#purchase .doc-side .totals{margin:0;width:100%;font-size:12px}
+#billing .doc-side .totals div,#purchase .doc-side .totals div{padding:5px 0;border-bottom:1px dashed #dce6ef}
+#billing .doc-side .totals .grand,#purchase .doc-side .totals .grand{
+  margin-top:5px;padding:9px 8px;border:1px solid #b8e5d7;border-radius:4px;
+  background:#eafaf4;color:#087b59;font-size:17px;font-weight:900;
+}
+#billing .doc-side .pay-grid,#purchase .doc-side .pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#billing .doc-side .pay-grid .field,#purchase .doc-side .pay-grid .field{min-width:0;margin:0}
+#billing .doc-side .pay-grid label,#purchase .doc-side .pay-grid label{font-size:10.5px;font-weight:750;color:#415d75}
+#billing .doc-side .pay-grid input,#billing .doc-side .pay-grid select,
+#purchase .doc-side .pay-grid input,#purchase .doc-side .pay-grid select{
+  width:100%;min-height:31px;padding:5px 7px;border-radius:4px;font-size:12px;
+}
+#billing .doc-side .side-actions,#purchase .doc-side .side-actions{
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;
+}
+#billing .doc-side .side-actions button,#purchase .doc-side .side-actions button{
+  flex:1 1 120px;width:auto;min-height:34px;padding:7px 11px;border-radius:4px;
+}
+
+/* Quotation list page: same compact voucher-register language. */
+#quotations>.panel{
+  padding:12px;border:1px solid #cbd9e5;border-radius:6px;box-shadow:none;background:#fff;
+}
+#quotations .toolbar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:0 0 9px;margin:0 0 8px;border-bottom:1px solid #dce6ef;
+}
+#quotations .toolbar input{min-height:33px;border-radius:4px;font-size:12px}
+#quotations #quotationCount{margin-left:auto;font-weight:750;color:#0d7f70}
+#quotations #quotationTable table{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
+#quotations #quotationTable th{
+  padding:8px;background:#eaf2fa;color:#214967;border-bottom:1px solid #b8cada;
+  text-align:left;font-size:10.5px;font-weight:850;white-space:nowrap;
+}
+#quotations #quotationTable td{padding:7px 8px;border-bottom:1px solid #e3ebf2}
+#quotations #quotationTable tbody tr:nth-child(even){background:#f7fafc}
+#quotations #quotationTable tbody tr:hover{background:#edf6ff}
+#quotations #quotationTable button{min-height:28px;padding:5px 9px;border-radius:4px;font-size:11px}
+
+/* Preserve the selected Model 5 palette while adapting dark mode. */
+body.prime-dark #billing .top,body.prime-dark #purchase .top,body.prime-dark #quotations .top{
+  background:linear-gradient(90deg,#1d354b,#1b2b3a);border-color:#34495c;
+}
+body.prime-dark #billing .top h1,body.prime-dark #purchase .top h1,body.prime-dark #quotations .top h1,
+body.prime-dark #billing .doc-card-h h3,body.prime-dark #purchase .doc-card-h h3,
+body.prime-dark #billing .doc-side h3,body.prime-dark #purchase .doc-side h3{color:#dcecff}
+body.prime-dark #billing .doc-main>.doc-card,body.prime-dark #purchase .doc-main>.doc-card,
+body.prime-dark #billing .doc-side>.doc-card,body.prime-dark #purchase .doc-side>.doc-card,
+body.prime-dark #quotations>.panel{background:#1b2b3a;border-color:#34495c}
+body.prime-dark #billing .doc-card-h,body.prime-dark #purchase .doc-card-h,
+body.prime-dark #billing .doc-side h3,body.prime-dark #purchase .doc-side h3{border-color:#34495c}
+body.prime-dark #billing .items-table thead th,body.prime-dark #purchase .items-table thead th,
+body.prime-dark #quotations #quotationTable th{background:#263d51;color:#dcecff;border-color:#40566a}
+body.prime-dark #billing .items-table tbody tr:nth-child(even),body.prime-dark #purchase .items-table tbody tr:nth-child(even),
+body.prime-dark #quotations #quotationTable tbody tr:nth-child(even){background:#203344}
+body.prime-dark #billing .items-table tbody tr:hover,body.prime-dark #purchase .items-table tbody tr:hover,
+body.prime-dark #quotations #quotationTable tbody tr:hover{background:#29445b}
+body.prime-dark #billing .doc-side .totals .grand,body.prime-dark #purchase .doc-side .totals .grand{background:#173d35;color:#8ce3c2;border-color:#286c58}
+body.prime-dark #billing .doc-card input,body.prime-dark #billing .doc-card select,body.prime-dark #billing .doc-card textarea,
+body.prime-dark #purchase .doc-card input,body.prime-dark #purchase .doc-card select,body.prime-dark #purchase .doc-card textarea,
+body.prime-dark #billing .doc-side input,body.prime-dark #billing .doc-side select,
+body.prime-dark #purchase .doc-side input,body.prime-dark #purchase .doc-side select{background:#172635;color:#e5edf4;border-color:#40566a}
+
+@media(max-width:850px){
+  #billing .doc-main,#purchase .doc-main{grid-template-columns:minmax(0,1fr)}
+  #billing .doc-main>.doc-card,#purchase .doc-main>.doc-card{grid-column:1/-1}
+  #billing .doc-side,#purchase .doc-side{grid-template-columns:minmax(0,1fr)}
+  #billing .doc-side .pay-grid,#purchase .doc-side .pay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  #billing .top .actions{margin-left:0;width:100%}
+  #billing .top .actions button{flex:1 1 auto}
+  #billing .doc-card .formgrid,#purchase .doc-card .formgrid{grid-template-columns:minmax(0,1fr)!important}
+  #billing .doc-card .field.span2,#billing .doc-card .field.span3,#billing .doc-card .field.span4,
+  #purchase .doc-card .field.span2,#purchase .doc-card .field.span3,#purchase .doc-card .field.span4{grid-column:auto}
+  #billing .doc-side .pay-grid,#purchase .doc-side .pay-grid{grid-template-columns:minmax(0,1fr)}
+  #quotations #quotationTable{overflow-x:auto}
+}
 
 </style>
